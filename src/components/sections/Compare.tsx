@@ -24,7 +24,7 @@ export default function Compare({ index, title, intro, columns, rows, source }: 
     { scope: ref }
   );
 
-  const td = "border-b border-[var(--color-rule)] px-4 py-3 text-[14px] whitespace-nowrap";
+  const td = "border-b border-[var(--color-rule)] px-4 py-3 whitespace-nowrap";
 
   return (
     <section ref={ref} id="compare" aria-labelledby="compare-h" className="py-16 md:py-28">
@@ -48,7 +48,7 @@ export default function Compare({ index, title, intro, columns, rows, source }: 
             <tbody>
               {rows.map((r) => (
                 <tr key={r[0]} className={r[0] === "LeadsLemonade" ? "bg-[var(--color-accent-tint)]" : undefined}>
-                  <td className={`${td} font-semibold`}>{r[0]}</td>
+                  <td className={`${td} text-[14px] font-semibold`}>{r[0]}</td>
                   {r.slice(1).map((v, i) => (
                     <td key={i} className={`${td} mono text-[13px]`}>{v}</td>
                   ))}

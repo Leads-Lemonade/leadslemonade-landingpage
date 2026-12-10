@@ -47,7 +47,7 @@ export default function FinalCta({ title, sub, primary, secondary }: Props) {
         </h2>
         <p className="fc-reveal mt-4 text-[15px] text-[var(--color-ink-2)]">{sub}</p>
         <div className="fc-reveal mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a className="btn-primary fc-magnet inline-block" href={ctaHref("final-cta")}>{primary}</a>
+          <a className="btn-primary fc-magnet" href={ctaHref("final-cta")}>{primary}</a>
           <a className="btn-secondary" href={SEARCH_HREF}>{secondary}</a>
         </div>
       </div>

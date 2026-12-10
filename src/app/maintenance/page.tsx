@@ -3,12 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 
-// Note: move to layout if you need static metadata for this route
-// export const metadata: Metadata = {
-//   title: "Under Maintenance - LeadsLemonade",
-//   description: "We are currently refining our precision engine to deliver high-performance growth.",
-// };
-
 export default function MaintenancePage() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -19,12 +13,20 @@ export default function MaintenancePage() {
     e.preventDefault();
     if (!email) return;
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setError("Failed to subscribe. Please contact support@leadslemonade.com.");
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get("source");
+    const plan = params.get("plan");
+
     setIsSubmitting(true);
     setError("");
 
     try {
-      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE";
-      
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -36,6 +38,8 @@ export default function MaintenancePage() {
           subject: "New Waitlist Subscriber - LeadsLemonade",
           email: email,
           message: "A new user joined the waitlist for the launch.",
+          ...(source && ["nav", "hero", "final-cta", "pricing"].includes(source) ? { cta_location: source } : {}),
+          ...(plan && ["micro", "monthly", "topup"].includes(plan) ? { plan } : {}),
         }),
       });
       
@@ -45,7 +49,7 @@ export default function MaintenancePage() {
       } else {
         setError(result.message || "Failed to subscribe.");
       }
-    } catch (err) {
+    } catch {
       setError("Failed to connect. Please try again.");
     } finally {
       setIsSubmitting(false);
@@ -84,7 +88,7 @@ export default function MaintenancePage() {
         
         {/* Subscription Form */}
         {submitted ? (
-          <div className="p-8 rounded-xl border max-w-md mx-auto" style={{ background: "color-mix(in oklch, var(--color-paper-2) 70%, transparent)", backdropFilter: "blur(16px)", borderColor: "color-mix(in oklch, var(--color-accent-2) 20%, transparent)" }}>
+          <div role="status" className="p-8 rounded-xl border max-w-md mx-auto" style={{ background: "color-mix(in oklch, var(--color-paper-2) 70%, transparent)", backdropFilter: "blur(16px)", borderColor: "color-mix(in oklch, var(--color-accent-2) 20%, transparent)" }}>
              <span className="material-symbols-outlined text-4xl mb-4" style={{ color: "var(--color-accent)" }}>check_circle</span>
              <h3 className="text-xl font-bold mb-2">You&apos;re on the list!</h3>
              <p className="text-sm" style={{ color: "var(--color-muted)" }}>We&apos;ll notify you at {email} the moment we are ready to launch.</p>
@@ -99,8 +103,12 @@ export default function MaintenancePage() {
               borderColor: "color-mix(in oklch, var(--color-accent-2) 20%, transparent)" 
             }}
           >
+            <label htmlFor="waitlist-email" className="sr-only">Email address</label>
             <input 
-              className="flex-grow border-0 focus:ring-2 focus:ring-accent/20 text-ink rounded-lg px-4 py-3 placeholder:text-muted/50 transition-all focus:outline-none" 
+              id="waitlist-email"
+              name="email"
+              autoComplete="email"
+              className="flex-grow border-0 focus:ring-2 focus:ring-accent/20 text-ink rounded-lg px-4 py-3 placeholder:text-muted transition-all focus:outline-none"
               style={{ background: "var(--color-paper-2)" }}
               placeholder="Enter your professional email" 
               type="email"
@@ -116,10 +124,10 @@ export default function MaintenancePage() {
             >
               {isSubmitting ? "Sending..." : "Notify Me"}
             </button>
-            {error && (
-              <p className="text-red-400 text-xs absolute -bottom-6 w-full text-center">{error}</p>
-            )}
           </form>
+        )}
+        {error && (
+          <p role="alert" className="mt-2 text-xs" style={{ color: "var(--color-warn-fg)" }}>{error}</p>
         )}
       </section>
     </main>

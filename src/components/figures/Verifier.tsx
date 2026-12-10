@@ -8,9 +8,10 @@ import "./anatomy.css";
 export default function Verifier() {
   const stage = useRef<HTMLDivElement>(null);
   const readout = useRef<HTMLParagraphElement>(null);
+  const announcement = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    if (!stage.current || !readout.current) return;
-    return mountVerifier(stage.current, readout.current);
+    if (!stage.current || !readout.current || !announcement.current) return;
+    return mountVerifier(stage.current, readout.current, announcement.current);
   }, []);
   return (
     <div className="iso" data-theme="light">
@@ -23,11 +24,13 @@ export default function Verifier() {
         aria-valuemin={0}
         aria-valuemax={1}
         aria-valuenow={0}
+        aria-valuetext="card 1 at loading position, under test, till holds 0 credits"
         dangerouslySetInnerHTML={{ __html: VERIFIER_SVG }}
       />
-      <p ref={readout} className="mono mt-2" data-readout aria-live="polite">
+      <p ref={readout} className="mono mt-2" data-readout>
         card 1 · loading · till 0 credits
       </p>
+      <p ref={announcement} className="sr-only" aria-live="polite" />
     </div>
   );
 }

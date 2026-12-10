@@ -30,6 +30,7 @@ export default function BlogHero({ title, description, value, onChange }: BlogHe
           <div className="flex lg:justify-end">
             <div className="relative w-full max-w-md">
               <span
+                aria-hidden="true"
                 className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[20px]"
                 style={{ color: "var(--color-muted)" }}
               >
@@ -37,6 +38,7 @@ export default function BlogHero({ title, description, value, onChange }: BlogHe
               </span>
               <input
                 type="text"
+                aria-label="Search articles"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="Search articles..."

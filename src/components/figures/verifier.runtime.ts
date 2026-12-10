@@ -41,7 +41,7 @@ function translateAlong(projection: Projection, by: Vec3) {
   return `translate(${fine(x)} ${fine(y)})`;
 }
 
-export function mountVerifier(stage: HTMLElement, readout: HTMLElement): () => void {
+export function mountVerifier(stage: HTMLElement, readout: HTMLElement, announcement: HTMLElement): () => void {
   const P: Projection = { origin: [325.82944366174655, 198.67926378569965], scale: 1.7708224145083258, azimuth: 42, elevation: 30 };
   const LOAD_X = -70, TEST_X = 0, TIP_REST = 28, CARD_TOP = 9.2, TAB_H = 5, TRAVEL = 18.8;
   const DIAL: Vec2 = [0, -34], DIAL_R = 12, DIAL_TOP = 80;
@@ -71,6 +71,7 @@ export function mountVerifier(stage: HTMLElement, readout: HTMLElement): () => v
   let drop: { z: number; v: number } | null = null; // while a credit is falling
   let phase = "load", hold = 0, result = "";
   let frame = 0, last = 0, touring = true, visible = false;
+  let manualTest = false, autoTestsLeft = 2; // One tour shows a verified and an unverified card.
   let idleTimer: ReturnType<typeof setTimeout> | undefined;
   const contact = () => CARD_TOP + (verified ? TAB_H : 0);
   const spring = (s: { at: number; rate: number }, want: number, dt: number, stiff: number, drag: number, calm: boolean) => {
@@ -79,8 +80,12 @@ export function mountVerifier(stage: HTMLElement, readout: HTMLElement): () => v
     if (Math.abs(want - s.at) < 0.005 && Math.abs(s.rate) < 0.005) { s.at = want; s.rate = 0; return true; }
     return false;
   };
-  const say = (text: string) => { if (readout.textContent !== text) readout.textContent = text; };
-  const describe = () => stage.setAttribute("aria-valuetext", "card " + card + (result ? " " + result : " under test") + ", till holds " + till + (till === 1 ? " credit" : " credits"));
+  const position = () => xTarget === LOAD_X ? "at loading position" : xTarget === TEST_X ? "at the probe" : "between loading position and probe";
+  const describe = () => {
+    stage.setAttribute("aria-valuenow", String(fine((xTarget - LOAD_X) / (TEST_X - LOAD_X))));
+    stage.setAttribute("aria-valuetext", `card ${card} ${position()}, ${result || "under test"}, till holds ${till}${till === 1 ? " credit" : " credits"}`);
+  };
+  const announce = (text: string) => { if (announcement.textContent !== text) announcement.textContent = text; };
   function draw() {
     carriage.setAttribute("transform", translateAlong(P, [x, 0, 0]));
     plunger.setAttribute("transform", translateAlong(P, [0, 0, tip.at]));
@@ -88,7 +93,8 @@ export function mountVerifier(stage: HTMLElement, readout: HTMLElement): () => v
     gate.setAttribute("transform", translateAlong(P, [0, gateAt, 0]));
     if (drop) { coin.style.display = ""; coin.setAttribute("transform", translateAlong(P, [0, 0, drop.z])); } else coin.style.display = "none";
     const credits = (n: number) => n + (n === 1 ? " credit" : " credits");
-    say("card " + card + " · " + (result || (phase === "press" ? "testing" : phase === "approach" ? "to the probe" : "loading")) + " · till " + credits(till));
+    const text = "card " + card + " · " + (result || (phase === "press" ? "testing" : phase === "approach" ? "to the probe" : "loading")) + " · till " + credits(till);
+    if (readout.textContent !== text) readout.textContent = text;
   }
   function addCoin() {
     const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -108,9 +114,9 @@ export function mountVerifier(stage: HTMLElement, readout: HTMLElement): () => v
       const rest = FLOOR + till * COIN_H;
       if (drop.z <= rest || calm) { drop = null; till += 1; addCoin(); describe(); }
     }
-    if (!touring) return x === xTarget && tipDone && gateAt === gateTarget && !drop;
+    if (!touring && !manualTest) return x === xTarget && tipDone && gateAt === gateTarget && !drop;
     hold -= dt;
-    if (phase === "load" && x === xTarget && hold <= 0 && !result) { phase = "approach"; xTarget = TEST_X; }
+    if (phase === "load" && x === xTarget && hold <= 0 && !result) { phase = "approach"; xTarget = TEST_X; describe(); }
     else if (phase === "approach" && x === xTarget) { phase = "press"; tipTarget = contact(); }
     else if (phase === "press" && tipDone) {
       phase = "read"; hold = 1.1;
@@ -119,8 +125,12 @@ export function mountVerifier(stage: HTMLElement, readout: HTMLElement): () => v
       describe();
     }
     else if (phase === "read" && hold <= 0 && !drop) { phase = "lift"; tipTarget = TIP_REST; gateTarget = 0; }
-    else if (phase === "lift" && tipDone) { phase = "load"; xTarget = LOAD_X; hold = 0.7; }
-    if (phase === "load" && result && Math.abs(x - LOAD_X) < 12) { card += 1; verified = !verified; tab.style.display = verified ? "" : "none"; result = ""; hold = 0.7; describe(); }
+    else if (phase === "lift" && tipDone) { phase = "load"; xTarget = LOAD_X; hold = 0.7; describe(); }
+    if (phase === "load" && result && Math.abs(x - LOAD_X) < 12) {
+      if (manualTest) manualTest = false;
+      else if (--autoTestsLeft === 0) touring = false;
+      card += 1; verified = !verified; tab.style.display = verified ? "" : "none"; result = ""; hold = 0.7; describe();
+    }
     return true;
   }
   function tick(now: number) {
@@ -133,27 +143,33 @@ export function mountVerifier(stage: HTMLElement, readout: HTMLElement): () => v
   const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
   const pause = () => {
     touring = false; clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => { touring = !still.matches; run(); }, 3600);
+    if (autoTestsLeft > 0) idleTimer = setTimeout(() => { touring = !still.matches; run(); }, 3600);
     run();
   };
   const observer = new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; if (visible) run(); }, { rootMargin: "120px 0px" });
   observer.observe(stage);
   if (still.matches) touring = false;
+  const move = (target: number) => {
+    pause(); manualTest = false; phase = "load"; tipTarget = TIP_REST; gateTarget = 0; xTarget = target; result = "";
+    describe();
+    announce(`Card ${card} ${position()}.`);
+  };
   const onMove = (event: PointerEvent) => {
     if (phase === "press" || phase === "read" || drop) return;
     const box = svg.getBoundingClientRect();
     const share = clamp(((event.clientX - box.left) / box.width - 0.2) / 0.3, 0, 1);
-    pause(); phase = "load"; tipTarget = TIP_REST; gateTarget = 0; xTarget = LOAD_X + share * (TEST_X - LOAD_X);
+    move(LOAD_X + share * (TEST_X - LOAD_X));
   };
   function press() {
     if (xTarget !== TEST_X || phase === "press" || phase === "read" || drop) return;
-    pause(); phase = "approach"; touring = true; hold = 0;
+    pause(); phase = "approach"; manualTest = true; hold = 0;
+    announce(`Testing card ${card}.`);
   }
   const onKey = (event: KeyboardEvent) => {
-    if (event.key === " " || event.key === "Enter") { event.preventDefault(); xTarget = TEST_X; press(); return; }
-    if (event.key === "ArrowRight" || event.key === "End") { event.preventDefault(); pause(); xTarget = TEST_X; }
-    if (event.key === "ArrowLeft" || event.key === "Home") { event.preventDefault(); pause(); xTarget = LOAD_X; }
-    if (event.key === "t" || event.key === "T") { event.preventDefault(); if (phase === "load" || phase === "approach") { verified = !verified; tab.style.display = verified ? "" : "none"; } }
+    if (event.key === " " || event.key === "Enter") { event.preventDefault(); xTarget = TEST_X; describe(); press(); return; }
+    if (event.key === "ArrowRight" || event.key === "End") { event.preventDefault(); move(TEST_X); }
+    if (event.key === "ArrowLeft" || event.key === "Home") { event.preventDefault(); move(LOAD_X); }
+    if (event.key === "t" || event.key === "T") { event.preventDefault(); if (phase === "load" || phase === "approach") { verified = !verified; tab.style.display = verified ? "" : "none"; announce(`Card ${card} set to ${verified ? "verified" : "unverified"}.`); } }
   };
   stage.addEventListener("pointermove", onMove);
   stage.addEventListener("click", press);

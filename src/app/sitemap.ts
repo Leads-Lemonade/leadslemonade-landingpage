@@ -22,7 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.7,
       })),
     ];
-  } catch {
+  } catch (error) {
+    console.error("sitemap: blog fetch failed", error);
     return staticPages;
   }
 }

@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import Smooth from "@/components/motion/Smooth";
 import Hero from "@/components/sections/Hero";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Why from "@/components/sections/Why";
@@ -11,9 +13,14 @@ import FinalCta from "@/components/sections/FinalCta";
 import { Analytics } from "@vercel/analytics/next";
 import landing from "@/content/landing.json";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function HomePage() {
   return (
     <>
+      <Smooth />
       <Navbar />
       <main>
         <Hero {...landing.hero} />
