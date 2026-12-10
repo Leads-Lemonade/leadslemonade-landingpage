@@ -1,4 +1,4 @@
-import type { BlogPost } from "@/lib/blog-data";
+import type { BlogPost, InlineNode } from "@/lib/blog-data";
 
 interface BlogArticleProps {
   post: BlogPost;
@@ -13,10 +13,23 @@ function initials(name: string) {
     .toUpperCase();
 }
 
+function renderInline(nodes: InlineNode[]) {
+  return nodes.map((node, index) => typeof node === "string" ? node : (
+    <a
+      key={index}
+      href={node.href}
+      rel={node.external ? "noopener noreferrer" : undefined}
+      className="text-accent-deep underline transition-colors hover:text-ink"
+    >
+      {node.text}
+    </a>
+  ));
+}
+
 export default function BlogArticle({ post }: BlogArticleProps) {
-  const toc = post.content
-    .map((block, index) => ({ ...block, index }))
-    .filter((block) => block.type === "h2" || block.type === "h3");
+  const toc = post.content.flatMap((block, index) =>
+    block.type === "h2" || block.type === "h3" ? [{ ...block, index }] : [],
+  );
 
   return (
     <article>
@@ -88,6 +101,14 @@ export default function BlogArticle({ post }: BlogArticleProps) {
 
       <div className="space-y-8">
         {post.content.map((block, index) => {
+          if (block.type === "ul") {
+            return (
+              <ul key={index} className="list-disc space-y-2 pl-6 text-lg leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
+                {block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>)}
+              </ul>
+            );
+          }
+          const content = block.inline ? renderInline(block.inline) : block.text;
           if (block.type === "h2") {
             return (
               <h2
@@ -96,7 +117,7 @@ export default function BlogArticle({ post }: BlogArticleProps) {
                 className="text-2xl md:text-3xl font-bold tracking-tight scroll-mt-32"
                 style={{ fontFamily: "var(--font-display)", color: "var(--color-ink)" }}
               >
-                {block.text}
+                {content}
               </h2>
             );
           }
@@ -108,7 +129,7 @@ export default function BlogArticle({ post }: BlogArticleProps) {
                 className="text-xl md:text-2xl font-semibold tracking-tight scroll-mt-32"
                 style={{ color: "var(--color-ink-2)" }}
               >
-                {block.text}
+                {content}
               </h3>
             );
           }
@@ -118,7 +139,7 @@ export default function BlogArticle({ post }: BlogArticleProps) {
               className="text-lg leading-relaxed"
               style={{ color: "var(--color-ink-2)" }}
             >
-              {block.text}
+              {content}
             </p>
           );
         })}

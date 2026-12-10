@@ -37,7 +37,7 @@ export default function PrivacySidebar() {
     <div className="sticky top-32 space-y-2">
       <p
         className="text-xs font-bold tracking-widest uppercase mb-4"
-        style={{ color: "#869394" }}
+        style={{ color: "var(--color-muted)" }}
       >
         Contents
       </p>
@@ -56,24 +56,16 @@ export default function PrivacySidebar() {
                 window.history.pushState(null, "", `#${s.id}`);
               }
             }}
-            className="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer"
+            className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer${isActive ? "" : " hover:bg-paper-2"}`}
             style={
               isActive
                 ? {
-                  background: "#252b31",
-                  color: "#53d8e3",
-                  borderRight: "2px solid #53d8e3",
+                  background: "var(--color-paper-2)",
+                  color: "var(--color-ink)",
+                  borderRight: "2px solid var(--color-ink)",
                 }
-                : { color: "#bbc9ca" }
+                : { color: "var(--color-muted)" }
             }
-            onMouseEnter={(e) => {
-              if (!isActive)
-                (e.currentTarget as HTMLAnchorElement).style.background = "#161c22";
-            }}
-            onMouseLeave={(e) => {
-              if (!isActive)
-                (e.currentTarget as HTMLAnchorElement).style.background = "";
-            }}
           >
             <span className="text-sm font-semibold">
               {s.num}. {s.label}

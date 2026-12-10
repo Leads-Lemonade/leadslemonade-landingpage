@@ -39,39 +39,6 @@ export default function RelatedArticles({ posts }: RelatedArticlesProps) {
           ))}
         </div>
       </div>
-
-      <div
-        className="p-6 border"
-        style={{
-          background: "var(--color-paper-2)",
-          borderColor: "var(--color-rule)",
-          borderRadius: "var(--radius-card)",
-        }}
-      >
-        <h4 className="font-bold mb-1">Growth Systems Weekly</h4>
-        <p className="text-sm mb-4" style={{ color: "var(--color-muted)" }}>
-          One tactical email every Friday.
-        </p>
-        <input
-          type="email"
-          placeholder="you@company.com"
-          className="w-full px-3 py-2 border text-sm mb-2 focus:outline-none focus:ring-2"
-          style={{
-            background: "var(--color-paper)",
-            borderColor: "var(--color-rule)",
-            borderRadius: "var(--radius-input)",
-            color: "var(--color-ink)",
-            "--tw-ring-color": "var(--color-accent)",
-          } as React.CSSProperties}
-        />
-        <button
-          type="button"
-          className="w-full px-3 py-2 text-sm font-medium rounded-full transition-opacity hover:opacity-90"
-          style={{ background: "var(--color-accent)", color: "var(--color-accent-ink)" }}
-        >
-          Subscribe
-        </button>
-      </div>
     </aside>
   );
 }

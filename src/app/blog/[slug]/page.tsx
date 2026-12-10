@@ -55,7 +55,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: metaTitle,
     description: metaDescription,
-    keywords: post.keywords?.length ? post.keywords : undefined,
     alternates: { canonical: articleUrl },
     openGraph: {
       title: metaTitle,

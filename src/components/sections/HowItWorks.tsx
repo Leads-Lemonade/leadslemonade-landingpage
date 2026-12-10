@@ -1,13 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, reduced } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 type Step = { label: string; title: string; body: string };
 type Demo = { query: string; filters: string[]; status: string; rows: string[][] };
 type Stage = { url: string; applied: string; reveal: string; credits: string; export: string };
 
 type Props = { index: string; title: string; steps: Step[]; demo: Demo; stage: Stage };
+
+const pinQuery = "(min-width: 48rem) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
 
 const icons = {
   search: <><circle cx="9" cy="9" r="5.5" /><path d="M13.2 13.2 17 17" /></>,
@@ -104,7 +106,7 @@ function Visual({ i, demo, stage }: { i: number; demo: Demo; stage: Stage }) {
     );
   return (
     <div>
-      <span className="btn-secondary pointer-events-none inline-block">{stage.export}</span>
+      <span className="btn-secondary pointer-events-none">{stage.export}</span>
       <pre className="mono mt-3 overflow-x-auto rounded-[var(--radius-ctl,4px)] bg-[var(--color-paper-2)] p-3 text-[12px] leading-relaxed text-[var(--color-ink-2)]">
         {["name,title,company,email", ...demo.rows.slice(0, 2).map((r) => [r[0], r[1], r[2], r[3]].join(","))].join("\n")}
       </pre>
@@ -160,9 +162,7 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
       const section = ref.current!;
       const mm = gsap.matchMedia();
 
-      if (reduced()) return; // CSS motion-reduce swaps to the stacked layout
-
-      mm.add("(min-width: 768px)", () => {
+      mm.add(pinQuery, () => {
         const q = gsap.utils.selector(section);
         const visuals = q(".hiw-visual");
         const bodies = q(".hiw-body");
@@ -191,7 +191,7 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
           scrollTrigger: {
             trigger: section,
             start: "top top",
-            end: () => "+=" + 3.2 * innerHeight,
+            end: () => "+=" + 2.8 * innerHeight,
             pin: true,
             scrub: 0.6,
             invalidateOnRefresh: true,
@@ -219,8 +219,8 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
           .set({}, {}, 5);
       });
 
-      mm.add("(max-width: 767px)", () => {
-        gsap.from(".hiw-m > *", {
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.from("#how-h, .hiw-m > *", {
           y: 16,
           opacity: 0,
           duration: 1.2,
@@ -242,13 +242,17 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
         .hiw-caret { display:inline-block; width:1px; height:1.1em; margin-left:2px; background:var(--color-ink); vertical-align:text-bottom; animation:hiw-blink 1.1s steps(1) infinite; }
         @keyframes hiw-blink { 50% { opacity:0 } }
         @media (prefers-reduced-motion: reduce) { .hiw-caret { animation:none } }
+        @media ${pinQuery} {
+          .hiw-layout { display:flex; height:100vh; padding-block:0; }
+          .hiw-pinned { display:grid; }
+          .hiw-m { display:none; }
+        }
       `}</style>
-      {/* desktop pinned; reduced motion gets the stacked layout instead */}
-      <div className="mx-auto hidden h-screen max-w-[1200px] flex-col justify-center px-[var(--pad,24px)] md:motion-safe:flex">
-        <h2 id="how-h" className="mb-12 text-[clamp(26px,3.4vw,36px)] font-semibold">
+      <div className="hiw-layout mx-auto max-w-[1200px] flex-col justify-center px-[var(--pad,24px)] py-16">
+        <h2 id="how-h" className="mb-8 text-[26px] font-semibold md:mb-12 md:text-[clamp(26px,3.4vw,36px)]">
           <span className="idx" aria-hidden="true">[{index}]</span> {title}
         </h2>
-        <div className="grid grid-cols-12 gap-12">
+        <div className="hiw-pinned hidden grid-cols-12 gap-12">
           <div className="col-span-5 flex gap-5">
             <div className="relative w-2 shrink-0" aria-hidden="true">
               <span className="absolute top-2 bottom-2 left-1/2 w-px -translate-x-1/2 bg-[var(--color-rule)]" />
@@ -271,25 +275,20 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
             <StageFrame demo={demo} stage={stage} steps={steps} />
           </div>
         </div>
-      </div>
-
-      {/* mobile and reduced motion: stacked, static visuals */}
-      <div className="hiw-m mx-auto max-w-[1200px] px-[var(--pad,24px)] py-16 md:motion-safe:hidden">
-        <h2 className="mb-8 text-[26px] font-semibold">
-          <span className="idx" aria-hidden="true">[{index}]</span> {title}
-        </h2>
-        {steps.map((s, i) => (
-          <div key={s.label} className="border-b border-dotted border-[var(--color-rule)] py-6 last:border-b-0">
-            <p className="text-[17px] font-semibold">
-              <span className="mono mr-3 text-[12px] font-normal text-[var(--color-muted)]" aria-hidden="true">[0{i + 1}]</span>
-              {s.title}
-            </p>
-            <p className="mt-2 text-[14px] leading-relaxed text-[var(--color-ink-2)]">{s.body}</p>
-            <div className="mt-4">
-              <Visual i={i} demo={demo} stage={stage} />
+        <div className="hiw-m">
+          {steps.map((s, i) => (
+            <div key={s.label} className="border-b border-dotted border-[var(--color-rule)] py-6 last:border-b-0">
+              <p className="text-[17px] font-semibold">
+                <span className="mono mr-3 text-[12px] font-normal text-[var(--color-muted)]" aria-hidden="true">[0{i + 1}]</span>
+                {s.title}
+              </p>
+              <p className="mt-2 text-[14px] leading-relaxed text-[var(--color-ink-2)]">{s.body}</p>
+              <div className="mt-4">
+                <Visual i={i} demo={demo} stage={stage} />
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

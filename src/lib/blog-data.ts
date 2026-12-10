@@ -9,10 +9,11 @@ export const categories = [
 
 export type Category = (typeof categories)[number];
 
-export type ContentBlock = {
-  type: "h2" | "h3" | "p";
-  text: string;
-};
+export type InlineNode = string | { text: string; href: string; external: boolean };
+
+export type ContentBlock =
+  | { type: "h2" | "h3" | "p"; text: string; inline?: InlineNode[] }
+  | { type: "ul"; items: InlineNode[][] };
 
 export interface BlogPost {
   title: string;

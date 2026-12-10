@@ -139,7 +139,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a className="btn-primary mt-3 block text-center" href={ctaHref("nav")} onClick={() => setOpen(false)}>
+          <a className="btn-primary mt-3 flex text-center" href={ctaHref("nav")} onClick={() => setOpen(false)}>
             {ctaLabel}
           </a>
         </div>

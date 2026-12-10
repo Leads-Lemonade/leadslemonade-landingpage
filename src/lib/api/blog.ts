@@ -3,8 +3,7 @@
  *
  * Thin wrapper around the Node.js backend that returns data already shaped
  * to match the existing UI types (`BlogPost`, `Category`, `ContentBlock`)
- * exported from `@/lib/blog-data`. This keeps every blog component working
- * unchanged: no component, style, or layout edits are required.
+ * exported from `@/lib/blog-data`.
  *
  * Base URL is read from `NEXT_PUBLIC_API_URL` (see `.env.local`). It is
  * never hardcoded.
@@ -26,6 +25,7 @@ import type {
   BlogPost,
   Category,
   ContentBlock,
+  InlineNode,
 } from "@/lib/blog-data";
 
 export type DashboardBlogPost = BlogPost & { id: number };
@@ -135,33 +135,51 @@ function formatDate(iso: string | null | undefined): string {
   });
 }
 
-/** Strip basic inline markdown (bold, italic, code, links) to plain text. */
+/** Strip basic inline formatting to plain text. */
 function stripInline(md: string): string {
   return md
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") // [text](url) -> text
     .replace(/`([^`]+)`/g, "$1") // `code` -> code
     .replace(/\*\*([^*]+)\*\*/g, "$1") // **bold** -> bold
     .replace(/\*([^*]+)\*/g, "$1") // *italic* -> italic
     .replace(/__([^_]+)__/g, "$1") // __bold__ -> bold
-    .replace(/_([^_]+)_/g, "$1") // _italic_ -> italic
-    .trim();
+    .replace(/_([^_]+)_/g, "$1"); // _italic_ -> italic
+}
+
+function parseInline(markdown: string): InlineNode[] {
+  const nodes: InlineNode[] = [];
+  const text = markdown.trim();
+  let start = 0;
+
+  // ponytail: handle one level of URL parentheses; deeper nesting needs a scanner.
+  for (const match of text.matchAll(/\[([^\]]+)\]\(((?:[^()]|\([^()]*\))*)\)/g)) {
+    if (match.index > start) nodes.push(stripInline(text.slice(start, match.index)));
+    const label = stripInline(match[1]);
+    const href = match[2].trim();
+    const external = /^https?:/i.test(href);
+    // Browsers treat backslashes as slashes and remove tabs and newlines in URLs.
+    const relative = /^\/(?![/\\])/.test(href) && !/[\t\r\n]/.test(href);
+    const allowed = relative || ((external || /^mailto:/i.test(href)) && URL.canParse(href));
+    nodes.push(allowed ? { text: label, href, external } : label);
+    start = match.index + match[0].length;
+  }
+
+  if (start < text.length) nodes.push(stripInline(text.slice(start)));
+  return nodes;
 }
 
 /**
  * Parse the markdown string returned by the backend into the
- * `ContentBlock[]` shape (`{ type: "h2" | "h3" | "p", text }`) consumed by
- * `<BlogArticle />`.
+ * `ContentBlock[]` shape consumed by `<BlogArticle />`.
  *
  * Recognised markdown constructs:
  *  - `# heading`      -> dropped (the <BlogArticle> renders post.title)
  *  - `## heading`     -> h2
  *  - `### heading`    -> h3
- *  - `- item` / `* item` -> joined into a single paragraph per run
+ *  - `- item` / `* item` -> unordered list per run
  *  - blank line        -> paragraph break
  *  - everything else   -> paragraph
  *
- * Inline markdown (bold/italic/links) is stripped to plain text because the
- * current UI only renders plain text blocks.
+ * Links are preserved; other inline formatting is stripped.
  */
 function parseContent(markdown: string | null | undefined): ContentBlock[] {
   if (!markdown) return [];
@@ -169,17 +187,25 @@ function parseContent(markdown: string | null | undefined): ContentBlock[] {
 
   const blocks: ContentBlock[] = [];
   let paragraph: string[] = [];
-  let list: string[] = [];
+  let list: InlineNode[][] = [];
+
+  const pushText = (type: "h2" | "h3" | "p", markdown: string) => {
+    const inline = parseInline(markdown);
+    const text = inline.map((node) => typeof node === "string" ? node : node.text).join("").trim();
+    if (text) {
+      blocks.push(inline.some((node) => typeof node !== "string") ? { type, text, inline } : { type, text });
+    }
+  };
 
   const flushParagraph = () => {
     if (paragraph.length) {
-      blocks.push({ type: "p", text: paragraph.join(" ").trim() });
+      pushText("p", paragraph.join(" "));
       paragraph = [];
     }
   };
   const flushList = () => {
     if (list.length) {
-      blocks.push({ type: "p", text: list.join(". ").trim() + "." });
+      blocks.push({ type: "ul", items: list });
       list = [];
     }
   };
@@ -199,12 +225,12 @@ function parseContent(markdown: string | null | undefined): ContentBlock[] {
     // Headings
     if (line.startsWith("### ")) {
       flushAll();
-      blocks.push({ type: "h3", text: stripInline(line.slice(4)) });
+      pushText("h3", line.slice(4));
       continue;
     }
     if (line.startsWith("## ")) {
       flushAll();
-      blocks.push({ type: "h2", text: stripInline(line.slice(3)) });
+      pushText("h2", line.slice(3));
       continue;
     }
     // Top-level "# Title" — the <BlogArticle> already renders the title via
@@ -217,18 +243,18 @@ function parseContent(markdown: string | null | undefined): ContentBlock[] {
     // List items
     if (line.startsWith("- ") || line.startsWith("* ")) {
       flushParagraph();
-      list.push(stripInline(line.slice(2)));
+      list.push(parseInline(line.slice(2)));
       continue;
     }
 
     // Regular paragraph text
     flushList();
-    paragraph.push(stripInline(line));
+    paragraph.push(line);
   }
 
   flushAll();
 
-  return blocks.filter((b) => b.text.length > 0);
+  return blocks;
 }
 
 /** Map a backend `BlogPost` DTO to the UI `BlogPost` type. */
@@ -446,11 +472,8 @@ export async function getRelatedBlogs(slug: string): Promise<BlogPost[]> {
     );
     return (data ?? []).map(toBlogPost);
   } catch (err) {
-    // Related articles are non-critical; degrade gracefully to an empty list.
-    if (err instanceof Error && /404|not found/i.test(err.message)) {
-      return [];
-    }
-    throw err;
+    console.error("Failed to fetch related blog posts", err);
+    return [];
   }
 }
 
@@ -520,4 +543,3 @@ export async function getBlogById(id: number): Promise<BlogPostDTO | null> {
     throw err;
   }
 }
-

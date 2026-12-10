@@ -205,7 +205,7 @@ export default function Why({ index, title, cards }: Props) {
                   <p className="mono text-[12px] text-[var(--color-muted)]" aria-hidden="true">[{c.n}]</p>
                   <h3 className="mt-3 text-[24px] font-semibold">{c.title}</h3>
                   <p className="mt-3 max-w-[560px] text-[14px] leading-relaxed text-[var(--color-ink-2)]">{c.body}</p>
-                  <p className="mono mt-8 text-[24px] font-medium">{c.figure}</p>
+                  <p className="mono mt-8 text-[24px] font-medium leading-tight text-[var(--color-ink)]">{c.figure}</p>
                 </div>
                 <div className="max-h-[160px] md:col-span-5 md:max-h-none">
                   <Fig />

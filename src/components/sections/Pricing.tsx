@@ -51,7 +51,7 @@ export default function Pricing({ index, title, intro, tiers }: Props) {
               }`}
             >
               <h3 className="text-[15px] font-semibold">{t.name}</h3>
-              <p className="mono mt-4 text-[32px] font-medium leading-none">
+              <p className="mono mt-4 text-[32px] font-medium leading-none text-[var(--color-ink)]">
                 {t.price} <span className="text-[12px] font-normal text-[var(--color-muted)]">{t.unit}</span>
               </p>
               <p className="mono mt-2 text-[12px] text-[var(--color-muted)]">{t.per}</p>

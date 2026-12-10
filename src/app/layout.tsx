@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, DM_Mono } from "next/font/google";
-import Smooth from "@/components/motion/Smooth";
-import { getSiteUrl, getSiteUrlString, getSiteImageUrl } from "@/lib/site";
+import { getSiteUrl, getSiteImageUrl } from "@/lib/site";
 import { getSeoSettingsSafe } from "@/lib/api/blog";
 import "./globals.css";
 
@@ -23,18 +22,16 @@ export async function generateMetadata(): Promise<Metadata> {
   metadataBase: getSiteUrl(),
   title,
   description,
-  keywords: ["B2B leads", "email finder", "verified emails", "lead database", "outbound"],
   openGraph: {
     title,
     description,
     type: "website",
-    url: getSiteUrlString(),
     images: [
       {
         url: image,
         width: 1200,
         height: 630,
-        alt: "LeadsLemonade - Search for anyone easily",
+        alt: "LeadsLemonade",
       },
     ],
   },
@@ -59,7 +56,6 @@ export default function RootLayout({
         <link rel="stylesheet" href={materialSymbols} />
       </head>
       <body>
-        <Smooth />
         {children}
       </body>
     </html>

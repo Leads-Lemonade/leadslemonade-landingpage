@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { gsap, useGSAP, reduced } from "@/lib/gsap";
 import { ctaHref, SEARCH_HREF } from "@/lib/cta";
 import Verifier from "@/components/figures/Verifier";
@@ -86,10 +86,13 @@ export default function Hero({ titleLines, sub, primary, secondary, demo }: Hero
           <div className="hero-top mx-auto grid w-full max-w-[1200px] items-center gap-10 px-[var(--pad,24px)] lg:grid-cols-12">
             <div className="hero-head lg:col-span-6">
               <h1 id="hero-h" className="text-[clamp(34px,5vw,56px)] font-semibold leading-[1.05] tracking-[-0.02em]">
-                {titleLines.map((l) => (
-                  <span key={l} className="ln">
-                    <span>{l}</span>
-                  </span>
+                {titleLines.map((l, i) => (
+                  <Fragment key={l}>
+                    <span className="ln">
+                      <span>{l}</span>
+                    </span>
+                    {i < titleLines.length - 1 && " "}
+                  </Fragment>
                 ))}
               </h1>
               <p className="hero-sub mt-5 max-w-[560px] text-[15px] leading-relaxed text-[var(--color-ink-2)]">{sub}</p>

@@ -1,12 +1,12 @@
 "use client";
 
-import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { useState } from "react";
 
-// Note: metadata export cannot be combined with "use client"
-// Move metadata to a server component wrapper if needed.
+const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+const supportEmail = "support@leadslemonade.com";
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
@@ -16,13 +16,11 @@ export default function ContactPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!accessKey) return;
     setIsSubmitting(true);
     setError("");
 
     try {
-      // Create your own key at web3forms.com
-      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE";
-
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -44,7 +42,7 @@ export default function ContactPage() {
       } else {
         setError(result.message || "Something went wrong.");
       }
-    } catch (err) {
+    } catch {
       setError("Failed to send message. Please try again.");
     } finally {
       setIsSubmitting(false);
@@ -67,7 +65,7 @@ export default function ContactPage() {
             <div className="space-y-6">
               <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-tight" style={{ color: "var(--color-ink)" }}>
                 Have something in mind?{" "}
-                <span style={{ color: "var(--color-accent)" }}>Contact us</span>
+                <span style={{ color: "var(--color-accent-deep)" }}>Contact us</span>
               </h1>
               <p className="text-lg leading-relaxed max-w-md" style={{ color: "var(--color-muted)" }}>
                 Our team is here to help you scale. Send us a message and
@@ -81,15 +79,15 @@ export default function ContactPage() {
                 {
                   icon: "mail",
                   label: "Email Support",
-                  value: "support@leadslemonade.com",
-                  accent: "var(--color-accent)",
+                  value: supportEmail,
+                  accent: "var(--color-accent-deep)",
                   iconBg: "color-mix(in oklch, var(--color-accent) 10%, transparent)",
                 },
               ].map((contact) => (
                 <div
                   key={contact.label}
                   className="flex items-start gap-4 p-6 rounded-xl border"
-                  style={{ background: "var(--color-paper-2)", borderColor: "color-mix(in oklch, var(--color-rule) 40%, transparent)" }}
+                  style={{ background: "var(--color-card)", borderColor: "var(--color-rule)" }}
                 >
                   <div className="w-12 h-12 rounded-lg flex items-center justify-center"
                     style={{ background: contact.iconBg }}>
@@ -101,7 +99,7 @@ export default function ContactPage() {
                     <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: contact.accent }}>
                       {contact.label}
                     </p>
-                    <p className="font-medium" style={{ color: "var(--color-ink)" }}>{contact.value}</p>
+                    <a href={`mailto:${contact.value}`} className="font-medium underline" style={{ color: "var(--color-ink)" }}>{contact.value}</a>
                   </div>
                 </div>
               ))}
@@ -115,21 +113,25 @@ export default function ContactPage() {
               style={{ borderColor: "color-mix(in oklch, var(--color-rule) 40%, transparent)" }}
             >
               <h2 className="text-2xl font-bold mb-8 tracking-tight" style={{ color: "var(--color-ink)" }}>
-                Send a secure message
+                Send us a message
               </h2>
 
-              {submitted ? (
-                <div className="text-center py-16">
+              {!accessKey ? (
+                <p style={{ color: "var(--color-muted)" }}>
+                  Email us at <a href={`mailto:${supportEmail}`} className="underline">{supportEmail}</a>.
+                </p>
+              ) : submitted ? (
+                <div role="status" className="text-center py-16">
                   <div
                     className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
-                    style={{ background: "color-mix(in oklch, var(--color-accent) 15%, transparent)" }}
+                    style={{ background: "var(--color-ok-bg)" }}
                   >
-                    <span className="material-symbols-outlined text-3xl" style={{ color: "var(--color-accent)", fontVariationSettings: "'FILL' 1" }}>
+                    <span className="material-symbols-outlined text-3xl" style={{ color: "var(--color-ok-fg)", fontVariationSettings: "'FILL' 1" }}>
                       check_circle
                     </span>
                   </div>
                   <h3 className="text-2xl font-bold mb-4" style={{ color: "var(--color-ink)" }}>Message Transmitted</h3>
-                  <p style={{ color: "var(--color-muted)" }}>We&apos;ll get back to you shorty.</p>
+                  <p style={{ color: "var(--color-muted)" }}>We&apos;ll get back to you shortly.</p>
                 </div>
               ) : (
                 <form id="contact-form" className="space-y-6" onSubmit={handleSubmit}>
@@ -140,22 +142,23 @@ export default function ContactPage() {
                     <input
                       id="contact-name"
                       type="text"
+                      autoComplete="name"
                       required
                       placeholder="John Doe"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="w-full rounded-xl px-4 py-4 outline-none transition-all"
+                      className="w-full rounded-xl px-4 py-4 outline-none transition-all placeholder:text-muted"
                       style={{
                         background: "var(--color-paper-2)",
-                        border: "1px solid color-mix(in oklch, var(--color-rule) 50%, transparent)",
+                        border: "1px solid var(--color-muted)",
                         color: "var(--color-ink)",
                       }}
                       onFocus={(e) => {
-                        e.target.style.borderColor = "var(--color-accent)";
+                        e.target.style.borderColor = "var(--color-accent-deep)";
                         e.target.style.boxShadow = "0 0 0 3px color-mix(in oklch, var(--color-accent) 10%, transparent)";
                       }}
                       onBlur={(e) => {
-                        e.target.style.borderColor = "color-mix(in oklch, var(--color-rule) 50%, transparent)";
+                        e.target.style.borderColor = "var(--color-muted)";
                         e.target.style.boxShadow = "none";
                       }}
                     />
@@ -168,22 +171,23 @@ export default function ContactPage() {
                     <input
                       id="contact-email"
                       type="email"
+                      autoComplete="email"
                       required
                       placeholder="john@company.com"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      className="w-full rounded-xl px-4 py-4 outline-none transition-all"
+                      className="w-full rounded-xl px-4 py-4 outline-none transition-all placeholder:text-muted"
                       style={{
                         background: "var(--color-paper-2)",
-                        border: "1px solid color-mix(in oklch, var(--color-rule) 50%, transparent)",
+                        border: "1px solid var(--color-muted)",
                         color: "var(--color-ink)",
                       }}
                       onFocus={(e) => {
-                        e.target.style.borderColor = "var(--color-accent)";
+                        e.target.style.borderColor = "var(--color-accent-deep)";
                         e.target.style.boxShadow = "0 0 0 3px color-mix(in oklch, var(--color-accent) 10%, transparent)";
                       }}
                       onBlur={(e) => {
-                        e.target.style.borderColor = "color-mix(in oklch, var(--color-rule) 50%, transparent)";
+                        e.target.style.borderColor = "var(--color-muted)";
                         e.target.style.boxShadow = "none";
                       }}
                     />
@@ -200,18 +204,18 @@ export default function ContactPage() {
                       placeholder="How can LeadsLemonade help you scale?"
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      className="w-full rounded-xl px-4 py-4 outline-none transition-all resize-none"
+                      className="w-full rounded-xl px-4 py-4 outline-none transition-all resize-none placeholder:text-muted"
                       style={{
                         background: "var(--color-paper-2)",
-                        border: "1px solid color-mix(in oklch, var(--color-rule) 50%, transparent)",
+                        border: "1px solid var(--color-muted)",
                         color: "var(--color-ink)",
                       }}
                       onFocus={(e) => {
-                        e.target.style.borderColor = "var(--color-accent)";
+                        e.target.style.borderColor = "var(--color-accent-deep)";
                         e.target.style.boxShadow = "0 0 0 3px color-mix(in oklch, var(--color-accent) 10%, transparent)";
                       }}
                       onBlur={(e) => {
-                        e.target.style.borderColor = "color-mix(in oklch, var(--color-rule) 50%, transparent)";
+                        e.target.style.borderColor = "var(--color-muted)";
                         e.target.style.boxShadow = "none";
                       }}
                     />
@@ -230,11 +234,11 @@ export default function ContactPage() {
                       cursor: isSubmitting ? "not-allowed" : "pointer"
                     }}
                   >
-                    {isSubmitting ? "Transmitting..." : "Transmit Message"}
+                    {isSubmitting ? "Sending..." : "Send message"}
                   </button>
-                  {error && <p className="text-red-400 text-center text-sm">{error}</p>}
-                  <p className="text-center text-[10px] uppercase tracking-tighter" style={{ color: "color-mix(in oklch, var(--color-muted) 60%, transparent)" }}>
-                    By sending this form, you agree to our data processing terms.
+                  {error && <p role="alert" className="text-center text-sm" style={{ color: "var(--color-warn-fg)" }}>{error}</p>}
+                  <p className="text-center text-xs uppercase tracking-tighter" style={{ color: "var(--color-muted)" }}>
+                    By sending this form, you agree to our <Link href="/privacy-policy" className="underline">data processing terms</Link>.
                   </p>
                 </form>
               )}
