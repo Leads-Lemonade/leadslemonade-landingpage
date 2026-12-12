@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function MaintenancePage() {
@@ -57,78 +58,56 @@ export default function MaintenancePage() {
   }
 
   return (
-    <main className="relative min-h-screen flex flex-col items-center justify-center bg-paper overflow-x-hidden font-sans">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-accent/10 blur-[120px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-1/4 -right-20 w-[30rem] h-[30rem] bg-accent-2/5 blur-[150px] rounded-full pointer-events-none"></div>
-      
-      {/* Hero Content */}
-      <section className="max-w-4xl mx-auto px-8 text-center relative z-10 py-16 text-ink">
-        <div className="flex justify-center mb-12">
-          <Image 
-            src="/logo.png" 
-            alt="LeadsLemonade Logo" 
-            width={160} 
-            height={64} 
-            className="h-12 w-auto md:h-16 object-contain" 
-            priority
-          />
-        </div>
-        
-        <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-[1.1]">
-          Something Big is{" "}
-          <span style={{ color: "var(--color-accent)" }}>
-            Brewing
-          </span>
+    <main className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink)]">
+      <header className="mx-auto w-full max-w-[1200px] px-[var(--pad,24px)] pt-6">
+        <Link href="/" className="inline-flex items-center">
+          <Image src="/logo-ink-wordmark.png" alt="LeadsLemonade" width={211} height={40} priority className="h-[40px] w-auto" />
+        </Link>
+      </header>
+
+      <section aria-labelledby="maintenance-h" className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center justify-center px-[var(--pad,24px)] py-16 text-center md:py-24">
+        <p className="mono">Waitlist</p>
+        <h1 id="maintenance-h" className="mt-4 text-[clamp(34px,5vw,56px)] font-semibold leading-[1.05] tracking-[-0.02em]">
+          We&apos;re not live yet
         </h1>
-        
-        <p className="text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 leading-relaxed">
-          Be the first to taste the freshest leads. We&apos;re refining our precision engine to deliver high-performance growth directly to your pipeline.
+        <p className="mt-5 max-w-[560px] text-[15px] leading-relaxed text-[var(--color-ink-2)]">
+          LeadsLemonade is still being finished. Leave your email and we&apos;ll write to you once, when it opens.
         </p>
-        
-        {/* Subscription Form */}
-        {submitted ? (
-          <div role="status" className="p-8 rounded-xl border max-w-md mx-auto" style={{ background: "color-mix(in oklch, var(--color-paper-2) 70%, transparent)", backdropFilter: "blur(16px)", borderColor: "color-mix(in oklch, var(--color-accent-2) 20%, transparent)" }}>
-             <span className="material-symbols-outlined text-4xl mb-4" style={{ color: "var(--color-accent)" }}>check_circle</span>
-             <h3 className="text-xl font-bold mb-2">You&apos;re on the list!</h3>
-             <p className="text-sm" style={{ color: "var(--color-muted)" }}>We&apos;ll notify you at {email} the moment we are ready to launch.</p>
-          </div>
-        ) : (
-          <form 
-            onSubmit={handleSubscribe}
-            className="p-2 rounded-xl border max-w-md mx-auto flex flex-col sm:flex-row gap-2 relative"
-            style={{ 
-              background: "color-mix(in oklch, var(--color-paper-2) 70%, transparent)", 
-              backdropFilter: "blur(16px)", 
-              borderColor: "color-mix(in oklch, var(--color-accent-2) 20%, transparent)" 
-            }}
-          >
-            <label htmlFor="waitlist-email" className="sr-only">Email address</label>
-            <input 
-              id="waitlist-email"
-              name="email"
-              autoComplete="email"
-              className="flex-grow border-0 focus:ring-2 focus:ring-accent/20 text-ink rounded-lg px-4 py-3 placeholder:text-muted transition-all focus:outline-none"
-              style={{ background: "var(--color-paper-2)" }}
-              placeholder="Enter your professional email" 
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <button 
-              type="submit"
-              disabled={isSubmitting}
-              className="bg-accent font-bold px-8 py-3 rounded-lg hover:brightness-110 active:scale-95 transition-all text-accent-ink whitespace-nowrap"
-              style={{ opacity: isSubmitting ? 0.7 : 1, cursor: isSubmitting ? "not-allowed" : "pointer" }}
-            >
-              {isSubmitting ? "Sending..." : "Notify Me"}
-            </button>
-          </form>
-        )}
-        {error && (
-          <p role="alert" className="mt-2 text-xs" style={{ color: "var(--color-warn-fg)" }}>{error}</p>
-        )}
+
+        <div className="mt-8 w-full max-w-md">
+          {submitted ? (
+            <div role="status" className="rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] p-6 [box-shadow:var(--shadow-lift)]">
+              <span aria-hidden="true" className="material-symbols-outlined mb-2 text-[var(--color-ok-fg)]">check_circle</span>
+              <h2 className="text-xl">You&apos;re on the list</h2>
+              <p className="mt-1 break-words text-[15px] text-[var(--color-ink-2)]">We&apos;ll email {email} when LeadsLemonade opens.</p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubscribe} className="flex flex-col gap-2 sm:flex-row">
+              <label htmlFor="waitlist-email" className="sr-only">Email address</label>
+              <input
+                id="waitlist-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                placeholder="you@company.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="h-10 min-w-0 flex-1 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-card)] px-3 text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-muted)]"
+              />
+              <button type="submit" disabled={isSubmitting} className="btn-primary whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-70">
+                {isSubmitting ? "Sending..." : "Join waitlist"}
+              </button>
+            </form>
+          )}
+          {error && (
+            <p role="alert" className="mt-3 text-sm text-[var(--color-warn-fg)]">{error}</p>
+          )}
+        </div>
+
+        <Link href="/" className="mt-8 text-sm text-[var(--color-ink-2)] underline underline-offset-4 hover:text-[var(--color-ink)]">
+          Back to homepage
+        </Link>
       </section>
     </main>
   );
