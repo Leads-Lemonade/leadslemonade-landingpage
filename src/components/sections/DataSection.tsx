@@ -13,9 +13,13 @@ type Props = {
   fields: Field[];
   notProvided: string;
   caveats: string[];
+  statuses: { title: string; items: { label: string; body: string }[] };
 };
 
-export default function DataSection({ index, title, intro, sampleLine, panelHead, fields, notProvided, caveats }: Props) {
+const badges: Record<string, string> = { Verified: "badge-ok", Unverified: "badge-warn" };
+const neutralChip = "mono rounded-[var(--radius-ctl,4px)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-2 py-0.5 text-[12px]";
+
+export default function DataSection({ index, title, intro, sampleLine, panelHead, fields, notProvided, caveats, statuses }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -59,6 +63,19 @@ export default function DataSection({ index, title, intro, sampleLine, panelHead
               </li>
             ))}
           </ul>
+          <div className="data-reveal mt-8">
+            <h3 className="text-[15px] font-semibold">{statuses.title}</h3>
+            <dl className="mt-2">
+              {statuses.items.map((s) => (
+                <div key={s.label} className="flex items-start gap-3 border-b border-dotted border-[var(--color-rule)] py-3 last:border-b-0">
+                  <dt className="w-[88px] shrink-0">
+                    <span className={badges[s.label] ?? neutralChip}>{s.label}</span>
+                  </dt>
+                  <dd className="text-[14px] leading-relaxed text-[var(--color-ink-2)]">{s.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
 
         <div className="lg:col-span-7">

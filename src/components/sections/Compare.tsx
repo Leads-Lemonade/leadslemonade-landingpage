@@ -3,9 +3,10 @@
 import { useRef } from "react";
 import { gsap, useGSAP, reduced } from "@/lib/gsap";
 
-type Props = { index: string; title: string; intro: string; columns: string[]; rows: string[][]; source: string };
+type Source = { name: string; checked: string; links: { label: string; url: string }[] };
+type Props = { index: string; title: string; intro: string; columns: string[]; rows: string[][]; sources: Source[] };
 
-export default function Compare({ index, title, intro, columns, rows, source }: Props) {
+export default function Compare({ index, title, intro, columns, rows, sources }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -24,7 +25,7 @@ export default function Compare({ index, title, intro, columns, rows, source }: 
     { scope: ref }
   );
 
-  const td = "border-b border-[var(--color-rule)] px-4 py-3 whitespace-nowrap";
+  const td = "border-b border-[var(--color-rule)] px-4 py-3 leading-snug";
 
   return (
     <section ref={ref} id="compare" aria-labelledby="compare-h" className="py-16 md:py-28">
@@ -34,12 +35,12 @@ export default function Compare({ index, title, intro, columns, rows, source }: 
         </h2>
         <p className="cmp-reveal mt-4 max-w-[620px] text-[14px] leading-relaxed text-[var(--color-ink-2)]">{intro}</p>
 
-        <div className="cmp-reveal mt-10 overflow-x-auto rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)]">
-          <table className="w-full min-w-[640px] border-collapse text-left">
+        <div tabIndex={0} role="region" aria-labelledby="compare-h" className="cmp-reveal mt-10 overflow-x-auto rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)]">
+          <table className="w-full min-w-[960px] border-collapse text-left">
             <thead>
               <tr>
                 {columns.map((c, i) => (
-                  <th key={i} className="mono border-b border-[var(--color-rule)] px-4 py-2 text-[12px] font-medium whitespace-nowrap text-[var(--color-muted)]">
+                  <th key={i} scope="col" className="mono border-b border-[var(--color-rule)] px-4 py-2 text-[12px] font-medium whitespace-nowrap text-[var(--color-muted)]">
                     {c}
                   </th>
                 ))}
@@ -48,16 +49,25 @@ export default function Compare({ index, title, intro, columns, rows, source }: 
             <tbody>
               {rows.map((r) => (
                 <tr key={r[0]} className={r[0] === "LeadsLemonade" ? "bg-[var(--color-accent-tint)]" : undefined}>
-                  <td className={`${td} text-[14px] font-semibold`}>{r[0]}</td>
+                  <th scope="row" className={`${td} text-[14px] font-semibold whitespace-nowrap`}>{r[0]}</th>
                   {r.slice(1).map((v, i) => (
-                    <td key={i} className={`${td} mono text-[13px]`}>{v}</td>
+                    <td key={i} className={`${td} mono text-[13px] ${i < 2 ? "whitespace-nowrap" : ""}`}>{v}</td>
                   ))}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="cmp-reveal mono mt-4 text-[12px] text-[var(--color-muted)]">{source}</p>
+        <ul className="cmp-reveal mono mt-4 list-none space-y-1 p-0 text-[12px] text-[var(--color-muted)]">
+          {sources.map((s) => (
+            <li key={s.name} className="flex flex-wrap gap-x-4">
+              {s.links.map((l) => (
+                <a key={l.url} href={l.url} className="underline underline-offset-[0.16em]">{`${s.name}: ${l.label}`}</a>
+              ))}
+              <span>{`Checked ${s.checked}`}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

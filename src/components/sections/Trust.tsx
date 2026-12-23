@@ -6,9 +6,10 @@ import { gsap, useGSAP, reduced } from "@/lib/gsap";
 
 type Item = { title: string; body: string };
 type LinkItem = { label: string; href: string };
-type Props = { index: string; title: string; items: Item[]; links: LinkItem[] };
+type Props = { id?: string; index: string; title: string; items: Item[]; links?: LinkItem[]; note?: string };
 
-export default function Trust({ index, title, items, links }: Props) {
+// Rendered more than once on /, so every instance needs its own id.
+export default function Trust({ id = "trust", index, title, items, links, note }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -28,9 +29,9 @@ export default function Trust({ index, title, items, links }: Props) {
   );
 
   return (
-    <section ref={ref} id="trust" aria-labelledby="trust-h" className="py-16 md:py-28">
+    <section ref={ref} id={id} aria-labelledby={`${id}-h`} className="py-16 md:py-28">
       <div className="mx-auto max-w-[1200px] px-[var(--pad,24px)]">
-        <h2 id="trust-h" className="tr-reveal text-[clamp(26px,3.4vw,36px)] font-semibold">
+        <h2 id={`${id}-h`} className="tr-reveal text-[clamp(26px,3.4vw,36px)] font-semibold">
           <span className="idx" aria-hidden="true">[{index}]</span> {title}
         </h2>
 
@@ -46,13 +47,17 @@ export default function Trust({ index, title, items, links }: Props) {
           ))}
         </div>
 
-        <div className="tr-reveal mt-6 flex gap-6">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-[14px] text-[var(--color-ink-2)] underline underline-offset-[0.16em]">
-              {l.label}
-            </Link>
-          ))}
-        </div>
+        {note && <p className="tr-reveal mt-6 text-[14px] text-[var(--color-ink-2)]">{note}</p>}
+
+        {links && (
+          <div className="tr-reveal mt-6 flex gap-6">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className="text-[14px] text-[var(--color-ink-2)] underline underline-offset-[0.16em]">
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

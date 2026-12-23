@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { track } from "@vercel/analytics";
 
 export default function MaintenancePage() {
   const [email, setEmail] = useState("");
@@ -23,6 +24,10 @@ export default function MaintenancePage() {
     const params = new URLSearchParams(window.location.search);
     const source = params.get("source");
     const plan = params.get("plan");
+    const tags = {
+      ...(source && ["nav", "hero", "final-cta", "pricing"].includes(source) ? { cta_location: source } : {}),
+      ...(plan && ["micro", "thousand", "monthly", "topup"].includes(plan) ? { plan } : {}),
+    };
 
     setIsSubmitting(true);
     setError("");
@@ -39,14 +44,14 @@ export default function MaintenancePage() {
           subject: "New Waitlist Subscriber - LeadsLemonade",
           email: email,
           message: "A new user joined the waitlist for the launch.",
-          ...(source && ["nav", "hero", "final-cta", "pricing"].includes(source) ? { cta_location: source } : {}),
-          ...(plan && ["micro", "monthly", "topup"].includes(plan) ? { plan } : {}),
+          ...tags,
         }),
       });
       
       const result = await response.json();
       if (result.success) {
         setSubmitted(true);
+        track("waitlist_signup_completed", tags);
       } else {
         setError(result.message || "Failed to subscribe.");
       }
@@ -86,7 +91,6 @@ export default function MaintenancePage() {
               <label htmlFor="waitlist-email" className="sr-only">Email address</label>
               <input
                 id="waitlist-email"
-                name="email"
                 type="email"
                 autoComplete="email"
                 required

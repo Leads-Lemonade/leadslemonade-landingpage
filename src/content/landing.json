@@ -6,13 +6,13 @@
       { "id": "data", "label": "Data" },
       { "id": "pricing", "label": "Pricing" }
     ],
-    "cta": "Buy 100 credits ($5)"
+    "cta": "Join the waitlist"
   },
   "hero": {
-    "titleLines": ["Only pay for", "verified emails.", "Credits never expire."],
-    "sub": "B2B lead finder for outbound sellers who left Apollo and Hunter over price. Search is free. One credit reveals one verified email. $5 for 100 credits, one-time.",
-    "primary": "Buy 100 credits ($5)",
-    "secondary": "Search free",
+    "titleLines": ["Only pay for", "verified B2B emails.", "Credits never expire."],
+    "sub": "B2B lead finder for outbound sellers. Search is free. One credit reveals one verified email. $5 for 100 credits, one-time.",
+    "primary": "Join the waitlist",
+    "assurances": ["10 free credits for every new account", "No card needed to search", "One email from us, when we open"],
     "demo": {
       "query": "Head of Sales, Indonesia, 11 to 50 employees",
       "filters": ["Title: Head of Sales", "Person location: Indonesia", "Company size: 11 to 50"],
@@ -40,26 +40,37 @@
     },
     "steps": [
       { "label": "Describe", "title": "Say who you want", "body": "Type it plain: \"Head of Sales at fintech companies in Jakarta, 11 to 50 people.\" Filters fill in from your words." },
-      { "label": "Filter", "title": "Only filters the data can honor", "body": "Title, seniority, function, person location, industry, company size. No intent, no lookalikes, no technologies. If we cannot filter it, we do not show the filter." },
-      { "label": "Results", "title": "Search is free", "body": "Rows come from our verified cache first, then a live fetch for the shortfall. You see the real count: \"52 in cache · fetching more\". No inflated match numbers." },
-      { "label": "Reveal", "title": "Reveal (1 credit)", "body": "Each email is verified before it is charged. Unverified rows stay visible and exportable without email, never billed." },
-      { "label": "Export", "title": "Export CSV", "body": "Paste into Instantly, Lemlist, or HubSpot. A revealed lead is yours forever; revealing it again costs nothing." }
+      { "label": "Filter", "title": "Only filters the data can honor", "body": "Job title, country and company size. No intent, no lookalikes, no technologies. If we cannot filter it, we do not show the filter." },
+      { "label": "Results", "title": "Search is free", "body": "Rows come from our verified cache first, then a live fetch for the shortfall. You see the real count: \"52 in cache · fetching more\". No inflated match numbers. Live fetches are limited to 10 a day per account; cached results are not." },
+      { "label": "Reveal", "title": "Reveal (1 credit)", "body": "Each email is verified before it is charged. Unverified rows stay visible and are never billed. Exports contain revealed leads only." },
+      { "label": "Export", "title": "Export CSV", "body": "Paste into Instantly, Lemlist, or HubSpot. Revealing a lead again costs nothing." }
     ]
   },
   "why": {
     "index": "03",
     "title": "Why people switch",
     "cards": [
-      { "n": "01", "title": "Verified before you pay", "body": "We check the email before the credit leaves your balance. If it bounces later, the credit comes back automatically.", "figure": "1 credit = 1 verified email" },
-      { "n": "02", "title": "No subscription. No seats. No expiry.", "body": "$5 buys 100 credits, one-time. They sit in your account until you use them. No monthly plan required, no per-seat tax for your team.", "figure": "$5 / 100 credits" },
-      { "n": "03", "title": "Owned forever", "body": "A revealed lead never costs again. Search it next month, next year; it is still yours at zero credits.", "figure": "Re-reveal: 0 credits" }
+      { "n": "01", "title": "Verified before you pay", "body": "We check the email before the credit leaves your balance. If a later re-check confirms a bounce, the re-check is free and the reveal credit comes back.", "figure": "1 credit = 1 verified email" },
+      { "n": "02", "title": "No subscription. No seats. No expiry.", "body": "$5 buys 100 credits, one-time. They sit in your account until you use them. There is no monthly plan, and a team of up to 25 shares one balance with no seat price.", "figure": "$5 / 100 credits" },
+      { "n": "03", "title": "Owned for 12 months", "body": "A revealed lead never costs again while we hold it. We delete personal fields 12 months after our last fetch.", "figure": "Re-reveal: 0 credits" }
     ]
   },
-  "data": {
+  "audience": {
     "index": "04",
+    "title": "Who it is for",
+    "items": [
+      { "title": "Solo sellers and freelance SDRs", "body": "Pay $5 once for 100 credits. Nothing renews, so a quiet month costs nothing." },
+      { "title": "Small agencies", "body": "Up to 25 people share one credit balance. There is no seat price." },
+      { "title": "Founders doing first outbound", "body": "Start with 10 free credits, then buy 100 more for $5." },
+      { "title": "Teams with occasional campaigns", "body": "Credits do not expire, so they wait for the next campaign." }
+    ],
+    "note": "Not for: enterprise sales teams that need intent data or CRM sync, recruiters, or anyone who needs phone numbers."
+  },
+  "data": {
+    "index": "05",
     "title": "What a lead contains",
     "intro": "We publish fill rates instead of promising fields we cannot deliver.",
-    "sampleLine": "Sample: 20 rows, Head of Sales, Indonesia, 11 to 50 employees",
+    "sampleLine": "Sample: 20 rows, Head of Sales, Indonesia, 11 to 50 employees. Fill rate means the field is present, not that the email was verified.",
     "panelHead": ["Field", "Fill rate", "Sample"],
     "fields": [
       { "name": "Work email", "fill": 20, "of": 20 },
@@ -71,41 +82,89 @@
       { "name": "Company phone", "fill": 7, "of": 20 },
       { "name": "Personal email", "fill": 5, "of": 20 }
     ],
-    "notProvided": "Not provided: mobile numbers, revenue, funding. Coverage excludes EU and UK contacts.",
+    "notProvided": "Not provided: mobile numbers, revenue, funding. Coverage excludes the EU, EEA, UK and Switzerland.",
     "caveats": [
       "Headline can differ from title when a person has moved. We show both and flag it.",
       "Location filter is the person's location, not company HQ."
+    ],
+    "statuses": {
+      "title": "Email status",
+      "items": [
+        { "label": "Verified", "body": "The verifier confirmed the mailbox. Reveal costs 1 credit." },
+        { "label": "Unverified", "body": "Catch-all domain or disposable address. It cannot be revealed and is never charged." },
+        { "label": "Unknown", "body": "The check did not finish. It cannot be revealed and is never charged." },
+        { "label": "Bounced", "body": "The verifier found the address invalid. Hidden from results." }
+      ]
+    }
+  },
+  "outputs": {
+    "index": "06",
+    "title": "Where your leads go",
+    "items": [
+      { "title": "Export", "body": "CSV or XLSX, with column presets for Instantly, Lemlist and HubSpot imports. Up to 500 leads per export." },
+      { "title": "Webhooks", "body": "A signed request to any URL you set, including a Zapier or Make webhook address, when a lead is revealed or an export finishes. One delivery attempt per event." },
+      { "title": "API", "body": "Search, reveal, lead detail and credit balance, with bearer keys." },
+      { "title": "Not available", "body": "Native CRM sync, a browser extension and bulk upload." }
     ]
   },
   "compare": {
-    "index": "05",
+    "index": "07",
     "title": "Honest comparison",
-    "intro": "We are not the cheapest per credit. We are the one that does not charge for bounces and does not expire what you bought.",
-    "columns": ["", "Cheapest paid tier", "Per credit", "Credits expire", "Charged on bounce"],
+    "intro": "We are not the cheapest per credit. Credits do not expire, and a reveal credit comes back when a re-check confirms the email bounced.",
+    "columns": ["Tool", "Cheapest paid tier", "Billing", "One credit buys", "Credits expire", "Charged on bounce"],
     "rows": [
-      ["Hunter", "$49 / 2,000", "$0.0245", "Monthly", "Yes"],
-      ["Snov.io", "$29.25 / 1,000", "$0.029", "Yes", "Yes"],
-      ["Lusha", "$49.90 / 400", "$0.125", "Yes", "Yes"],
-      ["LeadsLemonade", "$5 / 100", "$0.05", "Never", "No, refunded"]
+      ["Hunter", "$49 / 2,000", "Monthly", "1 email found (a verification costs 0.5)", "Monthly: each billing cycle. Annual: after 12 months.", "Not stated"],
+      ["Snov.io", "$49 / 1,500", "Monthly", "1 prospect or 1 email verification", "Every 30 days unless the plan renews, then they roll over", "Not stated"],
+      ["Lusha", "$49.90 / 400", "Monthly", "1 verified email (a phone number costs 5)", "Monthly: each billing cycle. Annual: end of annual cycle.", "Charged at reveal; no automatic refund for inaccurate data (manual review on request)"],
+      ["LeadsLemonade", "$5 / 100", "One-time", "1 verified email", "Never", "Credit returned after a confirmed re-check"]
     ],
-    "source": "Public pricing pages, Nov 10, 2026. Re-verify before you rely on it."
+    "sources": [
+      { "name": "Hunter", "checked": "23 December 2026", "links": [{ "label": "price and credit use", "url": "https://hunter.io/pricing" }, { "label": "credit expiry", "url": "https://help.hunter.io/en/articles/1911617-how-do-credits-work-in-hunter" }] },
+      { "name": "Snov.io", "checked": "23 December 2026", "links": [{ "label": "price, credit use and expiry", "url": "https://snov.io/pricing" }, { "label": "expiry terms", "url": "https://snov.io/t_and_c" }] },
+      { "name": "Lusha", "checked": "23 December 2026", "links": [{ "label": "price and credit use", "url": "https://www.lusha.com/pricing/" }, { "label": "credit expiry", "url": "https://docs.lusha.com/user-guide/billing-and-payments/billing-faq" }, { "label": "refunds for incorrect data", "url": "https://docs.lusha.com/user-guide/billing-and-payments/reporting-on-incorrect-data" }] }
+    ]
   },
   "pricing": {
-    "index": "06",
+    "index": "08",
     "title": "Pricing",
-    "intro": "Three ways to buy. All credits are verified-only and never expire.",
+    "intro": "Two one-time packs. A credit is spent only on a verified email. Credits never expire.",
     "tiers": [
-      { "plan": "micro", "name": "Micro Squeeze", "price": "$5", "unit": "one-time", "per": "$0.05 per credit", "lines": ["100 credits", "Never expire", "Verified before charge", "Bounce refund"], "cta": "Buy 100 credits", "featured": true },
-      { "plan": "monthly", "name": "Fresh Monthly", "price": "$29.90", "unit": "per month", "per": "$0.03 per credit", "lines": ["1,000 credits each month", "Unused credits roll over", "Cancel any time", "Top-ups at $4 per 100"], "cta": "Start monthly", "featured": false },
-      { "plan": "topup", "name": "Top-up", "price": "$4", "unit": "per 100", "per": "$0.04 per credit", "lines": ["Add to any balance", "Never expire", "Same verification"], "cta": "Add credits", "featured": false }
+      { "plan": "micro", "name": "Micro Squeeze", "price": "$5", "unit": "one-time", "per": "$0.05 per credit", "lines": ["100 credits", "Never expire", "Verified before charge", "Credit back on a confirmed bounce"], "cta": "Join the waitlist", "featured": true },
+      { "plan": "thousand", "name": "1,000 credits", "price": "$29.90", "unit": "one-time", "per": "$0.03 per credit", "lines": ["1,000 credits", "Never expire", "Verified before charge", "Credit back on a confirmed bounce"], "cta": "Join the waitlist", "featured": false }
+    ],
+    "credits": {
+      "title": "How credits work",
+      "columns": ["Action", "Cost", "When it is charged"],
+      "rows": [
+        ["Search", "Free", "Never. Live fetches are limited to 10 a day per account."],
+        ["Reveal a verified email", "1 credit", "Only when the status is Verified."],
+        ["Unverified or Unknown email", "Not charged", "It cannot be revealed."],
+        ["Reveal the same lead again", "Free", "A revealed lead is not charged twice."],
+        ["Re-check an email", "1 credit", "Only when it comes back Verified. Free when it confirms a bounce."],
+        ["Confirmed bounce", "Credit returned", "The reveal credit returns to your balance, once. Card payments are not refunded."],
+        ["Export CSV or XLSX", "Free", "Revealed leads only, up to 500 per export. A lead not yet revealed is revealed first, at 1 credit."]
+      ]
+    }
+  },
+  "faq": {
+    "index": "09",
+    "title": "FAQ",
+    "items": [
+      { "q": "Is search really free?", "a": "Yes. Looking at results costs nothing. Live fetches are limited to 10 a day per account; after that, results come from our cache." },
+      { "q": "What does \"verified\" mean?", "a": "A third-party email verifier confirmed the mailbox before the lead can be revealed. Catch-all and disposable addresses are marked Unverified and are never charged." },
+      { "q": "Do I need a card to search?", "a": "No. You sign in with Google, and a new account starts with 10 free credits. A card is only needed to buy a pack." },
+      { "q": "Is the bounce refund credit or money?", "a": "Credit. When a re-check confirms that an email bounced, the re-check is free and the reveal credit returns to your balance. Card payments are not refunded." },
+      { "q": "Do credits expire?", "a": "No. There is no subscription, so nothing renews and nothing resets." },
+      { "q": "Can my team share credits?", "a": "Yes. Up to 25 people share one balance, with no seat price. Leads are owned per person: a lead one member reveals is not revealed for the others." },
+      { "q": "Which countries can I search?", "a": "Nine today: Indonesia, Singapore, United States, Malaysia, India, Australia, Philippines, Thailand and Vietnam. Contacts in the EU, EEA, UK and Switzerland are excluded." }
     ]
   },
   "trust": {
-    "index": "07",
+    "index": "10",
     "title": "Where the data comes from",
     "items": [
       { "title": "Source", "body": "Public professional profiles and company websites, collected through a third-party data provider and verified by us before any charge." },
-      { "title": "Coverage", "body": "EU and UK contacts are excluded. We only serve regions where we can meet our data obligations today." },
+      { "title": "Coverage", "body": "Contacts in the EU, EEA, UK and Switzerland are excluded. We only serve regions where we can meet our data obligations today." },
       { "title": "Retention", "body": "Personal fields are purged 12 months after collection. Cached leads older than 90 days are re-checked before reveal." },
       { "title": "Removal", "body": "Anyone can ask to be removed. Suppressed contacts never appear again, for any customer." }
     ],
@@ -115,10 +174,9 @@
     ]
   },
   "cta": {
-    "title": "Buy 100 credits. They never expire.",
-    "sub": "$5, one-time. Search as much as you like first.",
-    "primary": "Buy 100 credits ($5)",
-    "secondary": "Search free"
+    "title": "Get 100 verified emails for $5 when we open.",
+    "sub": "Leave your email. We'll write to you once, when it opens.",
+    "primary": "Join the waitlist"
   },
   "footer": {
     "tagline": "Verified B2B emails. Pay per reveal. Credits never expire.",

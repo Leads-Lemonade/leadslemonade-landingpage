@@ -5,7 +5,8 @@ import { gsap, useGSAP, reduced } from "@/lib/gsap";
 import { ctaHref } from "@/lib/cta";
 
 type Tier = { plan: string; name: string; price: string; unit: string; per: string; lines: string[]; cta: string; featured: boolean };
-type Props = { index: string; title: string; intro: string; tiers: Tier[] };
+type Credits = { title: string; columns: string[]; rows: string[][] };
+type Props = { index: string; title: string; intro: string; tiers: Tier[]; credits: Credits };
 
 function Check() {
   return (
@@ -15,7 +16,7 @@ function Check() {
   );
 }
 
-export default function Pricing({ index, title, intro, tiers }: Props) {
+export default function Pricing({ index, title, intro, tiers, credits }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -34,6 +35,9 @@ export default function Pricing({ index, title, intro, tiers }: Props) {
     { scope: ref }
   );
 
+  // Compare's table classes, but cells may wrap on phones so three columns fit without sideways scroll.
+  const td = "border-b border-[var(--color-rule)] px-3 sm:px-4 py-3 text-left leading-snug";
+
   return (
     <section ref={ref} id="pricing" aria-labelledby="pricing-h" className="py-16 md:py-28">
       <div className="mx-auto max-w-[1200px] px-[var(--pad,24px)]">
@@ -42,7 +46,7 @@ export default function Pricing({ index, title, intro, tiers }: Props) {
         </h2>
         <p className="pr-reveal mt-4 max-w-[620px] text-[14px] leading-relaxed text-[var(--color-ink-2)]">{intro}</p>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
           {tiers.map((t) => (
             <article
               key={t.plan}
@@ -63,11 +67,35 @@ export default function Pricing({ index, title, intro, tiers }: Props) {
                   </li>
                 ))}
               </ul>
-              <a className={`${t.featured ? "btn-primary" : "btn-secondary"} mt-auto text-center`} href={ctaHref("pricing", { plan: t.plan })}>
+              <a className={`${t.featured ? "btn-primary" : "btn-secondary"} mt-auto text-center`} href={ctaHref("pricing", { plan: t.plan })} aria-label={`${t.cta}, ${t.name}`}>
                 {t.cta}
               </a>
             </article>
           ))}
+        </div>
+
+        <h3 id="credits-h" className="pr-reveal mt-10 text-[15px] font-semibold">{credits.title}</h3>
+        <div className="pr-reveal mt-4 overflow-x-auto rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)]">
+          <table aria-labelledby="credits-h" className="w-full border-collapse text-left">
+            <thead>
+              <tr>
+                {credits.columns.map((c) => (
+                  <th key={c} scope="col" className="mono border-b border-[var(--color-rule)] px-3 sm:px-4 py-2 text-left text-[12px] font-medium text-[var(--color-muted)] sm:whitespace-nowrap">
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {credits.rows.map(([action, cost, when]) => (
+                <tr key={action}>
+                  <th scope="row" className={`${td} text-[14px] font-semibold sm:whitespace-nowrap`}>{action}</th>
+                  <td className={`${td} mono text-[13px] sm:whitespace-nowrap`}>{cost}</td>
+                  <td className={`${td} mono text-[13px]`}>{when}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
