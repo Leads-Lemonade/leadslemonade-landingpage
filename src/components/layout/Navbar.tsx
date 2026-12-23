@@ -71,15 +71,16 @@ export default function Navbar() {
 
   return (
     <header ref={ref} className="group fixed inset-x-0 top-0 z-50 pointer-events-none px-[var(--pad,24px)] pt-4">
-      <div className="pointer-events-auto mx-auto flex h-14 max-w-[1200px] items-center gap-6 rounded-[var(--radius-card)] border border-transparent bg-transparent px-3 py-2 transition-[background-color,border-color,box-shadow] duration-500 group-[.is-compact]:border-[var(--color-rule)] group-[.is-compact]:bg-[color-mix(in_srgb,var(--color-paper)_88%,transparent)] group-[.is-compact]:[backdrop-filter:blur(14px)] group-[.is-compact]:[box-shadow:var(--shadow-lift)]">
+      <div className="pointer-events-auto mx-auto flex h-14 max-w-[1200px] items-center gap-3 md:gap-6 rounded-[var(--radius-card)] border border-transparent bg-transparent px-3 py-2 transition-[background-color,border-color,box-shadow] duration-500 group-[.is-compact]:border-[var(--color-rule)] group-[.is-compact]:bg-[color-mix(in_srgb,var(--color-paper)_88%,transparent)] group-[.is-compact]:[backdrop-filter:blur(14px)] group-[.is-compact]:[box-shadow:var(--shadow-lift)]">
         <Link href="/" className="flex shrink-0 items-center">
+          <Image src="/logo-ink-64.png" alt="LeadsLemonade" width={32} height={32} className="md:hidden" />
           <Image
             src="/logo-ink-wordmark.png"
             alt="LeadsLemonade"
             width={211}
             height={40}
             priority
-            className="h-[40px] w-auto origin-left transition-transform duration-500 group-[.is-compact]:scale-[0.9]"
+            className="hidden h-[40px] w-auto origin-left transition-transform duration-500 group-[.is-compact]:scale-[0.9] md:block"
           />
         </Link>
 
@@ -97,7 +98,7 @@ export default function Navbar() {
         </nav>
 
         <a
-          className="btn-primary hidden shrink-0 md:inline-flex"
+          className="btn-primary ml-auto shrink-0 md:ml-0"
           style={{ height: 36, padding: "0 14px", fontSize: 13 }}
           href={ctaHref("nav")}
         >
@@ -106,7 +107,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="ml-auto rounded-[var(--radius-ctl,4px)] border border-[var(--color-rule)] bg-[var(--color-card)] p-2 md:hidden"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--radius-ctl,4px)] border border-[var(--color-rule)] bg-[var(--color-card)] md:hidden"
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
@@ -139,9 +140,6 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a className="btn-primary mt-3 flex text-center" href={ctaHref("nav")} onClick={() => setOpen(false)}>
-            {ctaLabel}
-          </a>
         </div>
       )}
     </header>
