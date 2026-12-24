@@ -3,7 +3,7 @@
 import { Fragment, useRef } from "react";
 import { gsap, useGSAP, reduced } from "@/lib/gsap";
 import { ctaHref, SEARCH_HREF } from "@/lib/cta";
-import Verifier from "@/components/figures/Verifier";
+import LemonPress from "@/components/figures/LemonPress";
 
 type Demo = {
   query: string;
@@ -113,7 +113,7 @@ export default function Hero({ titleLines, sub, primary, secondary, assurances, 
               )}
             </div>
             <div className="mx-auto w-full max-w-[480px] lg:col-span-6 lg:mr-0 lg:ml-auto lg:max-w-[560px]">
-              <Verifier />
+              <LemonPress />
             </div>
           </div>
 
