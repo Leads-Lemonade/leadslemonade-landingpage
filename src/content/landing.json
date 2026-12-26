@@ -155,7 +155,7 @@
       { "q": "Do I need a card to search?", "a": "No. You sign in with Google, and a new account starts with 10 free credits. A card is only needed to buy a pack." },
       { "q": "Is the bounce refund credit or money?", "a": "Credit. When a re-check confirms that an email bounced, the re-check is free and the reveal credit returns to your balance. Card payments are not refunded." },
       { "q": "Do credits expire?", "a": "No. There is no subscription, so nothing renews and nothing resets." },
-      { "q": "Can my team share credits?", "a": "Yes. Up to 25 people share one balance, with no seat price. Leads are owned per person: a lead one member reveals is not revealed for the others." },
+      { "q": "Can my team share credits?", "a": "Yes. Up to 25 people share one balance, with no seat price. Leads are owned per person: a lead one member reveals is not revealed for the others, but a teammate who reveals the same lead is not charged again." },
       { "q": "Which countries can I search?", "a": "Nine today: Indonesia, Singapore, United States, Malaysia, India, Australia, Philippines, Thailand and Vietnam. Contacts in the EU, EEA, UK and Switzerland are excluded." }
     ]
   },
@@ -163,7 +163,7 @@
     "index": "10",
     "title": "Where the data comes from",
     "items": [
-      { "title": "Source", "body": "Public professional profiles and company websites, collected through a third-party data provider and verified by us before any charge." },
+      { "title": "Source", "body": "Publicly available data, collected through a third-party data provider and verified by us before any charge." },
       { "title": "Coverage", "body": "Contacts in the EU, EEA, UK and Switzerland are excluded. We only serve regions where we can meet our data obligations today." },
       { "title": "Retention", "body": "Personal fields are purged 12 months after collection. Cached leads older than 90 days are re-checked before reveal." },
       { "title": "Removal", "body": "Anyone can ask to be removed. Suppressed contacts never appear again, for any customer." }
