@@ -109,18 +109,18 @@
   "compare": {
     "index": "07",
     "title": "Honest comparison",
-    "intro": "We are not the cheapest per credit. Credits do not expire, and a reveal credit comes back when a re-check confirms the email bounced.",
-    "columns": ["Tool", "Cheapest paid tier", "Billing", "One credit buys", "Credits expire", "Charged on bounce"],
+    "intro": "We are not the cheapest per credit: Hunter comes to about $0.025 per email found on monthly billing, and our $5 pack is $0.05. All three also charge less per month if you pay yearly: Hunter $34, Snov.io $36.75, Lusha $37.45. Our credits do not expire, and a reveal credit comes back when a re-check confirms the email bounced.",
+    "columns": ["Tool", "Cheapest paid tier", "Billing", "Free credits", "One credit buys", "Credits expire", "Charged on bounce"],
     "rows": [
-      ["Hunter", "$49 / 2,000", "Monthly", "1 email found (a verification costs 0.5)", "Monthly: each billing cycle. Annual: after 12 months.", "Not stated"],
-      ["Snov.io", "$49 / 1,500", "Monthly", "1 prospect or 1 email verification", "Every 30 days unless the plan renews, then they roll over", "Not stated"],
-      ["Lusha", "$49.90 / 400", "Monthly", "1 verified email (a phone number costs 5)", "Monthly: each billing cycle. Annual: end of annual cycle.", "Charged at reveal; no automatic refund for inaccurate data (manual review on request)"],
-      ["LeadsLemonade", "$5 / 100", "One-time", "1 verified email", "Never", "Credit returned after a confirmed re-check"]
+      ["Hunter", "$49 / 2,000", "Monthly", "50 a month", "1 email found (a verification costs 0.5)", "Monthly: each billing cycle. Annual: after 12 months.", "Not stated"],
+      ["Snov.io", "$49 / 1,500", "Monthly", "50 a month", "1 prospect or 1 email verification", "Every 30 days unless the plan renews, then they roll over", "Not stated"],
+      ["Lusha", "$49.90 / 400", "Monthly", "40 a month", "1 verified email (a phone number costs 5)", "Monthly (Starter): each billing cycle. Annual: end of annual cycle.", "Charged at reveal; no automatic refund for inaccurate data (manual review on request)"],
+      ["LeadsLemonade", "$5 / 100", "One-time", "10, once", "1 verified email", "Never", "Credit returned after a confirmed re-check"]
     ],
     "sources": [
-      { "name": "Hunter", "checked": "23 December 2026", "links": [{ "label": "price and credit use", "url": "https://hunter.io/pricing" }, { "label": "credit expiry", "url": "https://help.hunter.io/en/articles/1911617-how-do-credits-work-in-hunter" }] },
-      { "name": "Snov.io", "checked": "23 December 2026", "links": [{ "label": "price, credit use and expiry", "url": "https://snov.io/pricing" }, { "label": "expiry terms", "url": "https://snov.io/t_and_c" }] },
-      { "name": "Lusha", "checked": "23 December 2026", "links": [{ "label": "price and credit use", "url": "https://www.lusha.com/pricing/" }, { "label": "credit expiry", "url": "https://docs.lusha.com/user-guide/billing-and-payments/billing-faq" }, { "label": "refunds for incorrect data", "url": "https://docs.lusha.com/user-guide/billing-and-payments/reporting-on-incorrect-data" }] }
+      { "name": "Hunter", "checked": "26 December 2026", "links": [{ "label": "price and credit use", "url": "https://hunter.io/pricing" }, { "label": "credit expiry", "url": "https://help.hunter.io/en/articles/1911617-how-do-credits-work-in-hunter" }] },
+      { "name": "Snov.io", "checked": "26 December 2026", "links": [{ "label": "price, credit use and expiry", "url": "https://snov.io/pricing" }, { "label": "expiry terms", "url": "https://snov.io/t_and_c" }] },
+      { "name": "Lusha", "checked": "26 December 2026", "links": [{ "label": "price and credit use", "url": "https://www.lusha.com/pricing/" }, { "label": "credit expiry", "url": "https://docs.lusha.com/user-guide/billing-and-payments/billing-faq" }, { "label": "refunds for incorrect data", "url": "https://docs.lusha.com/user-guide/billing-and-payments/reporting-on-incorrect-data" }] }
     ]
   },
   "pricing": {
