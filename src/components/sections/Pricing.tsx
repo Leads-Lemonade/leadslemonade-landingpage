@@ -6,7 +6,7 @@ import { ctaHref } from "@/lib/cta";
 
 type Tier = { plan: string; name: string; price: string; unit: string; per: string; lines: string[]; cta: string; featured: boolean };
 type Credits = { title: string; columns: string[]; rows: string[][] };
-type Props = { index: string; title: string; intro: string; tiers: Tier[]; credits: Credits };
+type Props = { index: string; title: string; intro: string; tiers: Tier[]; note: string; credits: Credits };
 
 function Check() {
   return (
@@ -16,7 +16,7 @@ function Check() {
   );
 }
 
-export default function Pricing({ index, title, intro, tiers, credits }: Props) {
+export default function Pricing({ index, title, intro, tiers, note, credits }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -73,6 +73,7 @@ export default function Pricing({ index, title, intro, tiers, credits }: Props) 
             </article>
           ))}
         </div>
+        <p className="pr-reveal mono mt-4 text-[12px] text-[var(--color-muted)]">{note}</p>
 
         <h3 id="credits-h" className="pr-reveal mt-10 text-[15px] font-semibold">{credits.title}</h3>
         <div className="pr-reveal mt-4 overflow-x-auto rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)]">

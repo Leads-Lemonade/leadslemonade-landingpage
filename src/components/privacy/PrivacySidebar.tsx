@@ -7,7 +7,7 @@ const sections = [
   { id: "collection", num: "02", label: "Data Collection" },
   { id: "usage", num: "03", label: "How We Use Data" },
   { id: "cookies", num: "04", label: "Cookie Policy" },
-  { id: "compliance", num: "05", label: "GDPR & CCPA" },
+  { id: "rights", num: "05", label: "Your rights" },
 ];
 
 export default function PrivacySidebar() {

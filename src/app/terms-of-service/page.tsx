@@ -25,7 +25,7 @@ export default function TermsOfServicePage() {
               Terms of Service
             </h1>
             <p className="text-lg max-w-2xl leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
-              Last updated: April 7, 2026. Please read these terms carefully
+              Last updated: December 26, 2026. Please read these terms carefully
               before using LeadsLemonade services.
             </p>
           </div>
@@ -96,13 +96,13 @@ export default function TermsOfServicePage() {
                     4. Billing and Credits
                   </h2>
                   <p className="mb-6" style={{ color: "var(--color-ink-2)" }}>
-                    LeadsLemonade operates on a precise credit-consumption model designed for fair resource distribution.
+                    Credits are bought in one-time packs and do not expire. A credit is charged when you reveal an email marked Verified, or when an email you re-check comes back Verified. If a re-check confirms that the email bounced, the reveal credit returns to your balance, once.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {[
-                      { value: "1 Credit", label: "Per Search Page" },
-                      { value: "1 Credit", label: "Per Lead Detail View" },
-                      { value: "FREE", label: "Save & CSV Export", highlight: true },
+                      { value: "FREE", label: "Search" },
+                      { value: "1 Credit", label: "Per Verified Email Revealed" },
+                      { value: "FREE", label: "Save, and Export of Revealed Leads", highlight: true },
                     ].map((item) => (
                       <div key={item.label}
                         className="p-4 rounded-xl border"
@@ -116,6 +116,9 @@ export default function TermsOfServicePage() {
                       </div>
                     ))}
                   </div>
+                  <p className="mt-6" style={{ color: "var(--color-ink-2)" }}>
+                    Exporting a lead you have not revealed reveals it first, at 1 credit.
+                  </p>
                 </div>
               </div>
             </div>
