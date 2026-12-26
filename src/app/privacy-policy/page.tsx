@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
             style={{ color: "var(--color-muted)" }}
           >
             <span className="material-symbols-outlined text-sm">schedule</span>
-            Last Updated: April 7, 2026
+            Last Updated: December 26, 2026
           </div>
         </div>
 
@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
                   {
                     icon: "person",
                     title: "Personal Identity",
-                    desc: "We collect names, email addresses, business contact details, and payment information when you register for our services.",
+                    desc: "We collect names, email addresses and business contact details when you register, and payment information only when you buy credits.",
                     accent: "var(--color-accent-deep)",
                     iconBg: "var(--color-accent-tint)",
                   },
@@ -257,7 +257,7 @@ export default function PrivacyPolicyPage() {
                 }}
               >
                 <h3 className="text-xl font-bold mb-4" style={{ color: "var(--color-ink)" }}>
-                  GDPR &amp; CCPA Alignment
+                  Your rights
                 </h3>
                 <p className="mb-6 leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
                   Regardless of your location, we provide high-standard protection for your data.

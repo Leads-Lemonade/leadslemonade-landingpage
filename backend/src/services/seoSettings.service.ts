@@ -5,7 +5,7 @@ export const defaultSeoSettings = {
   siteName: "LeadsLemonade",
   defaultTitle: "LeadsLemonade | Leads Generation Platform",
   defaultDescription:
-    "Find anyone using natural language, verify emails in real-time, and start for as low as $5.",
+    "B2B lead finder for outbound sellers. Only pay for verified emails. Credits never expire. $5 for 100 credits.",
   defaultSocialImage: null,
 } as const;
 
