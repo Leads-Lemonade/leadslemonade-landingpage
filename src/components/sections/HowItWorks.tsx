@@ -91,12 +91,12 @@ function Visual({ i, demo, stage }: { i: number; demo: Demo; stage: Stage }) {
   if (i === 3)
     return (
       <div>
-        <div className="grid">
-          <div className="hiw-rv-a col-start-1 row-start-1 flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] px-4 py-3">
+        <div className="grid gap-2">
+          <div className="hiw-rv-a flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] px-4 py-3">
             <span className="text-[14px]">{demo.rows[0][0]}</span>
             <span className="btn-primary pointer-events-none text-[13px]">{stage.reveal}</span>
           </div>
-          <div className="hiw-rv-b col-start-1 row-start-1 flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] px-4 py-3 opacity-0">
+          <div className="hiw-rv-b flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] px-4 py-3">
             <span className="mono text-[13px]">{demo.rows[0][3]}</span>
             <span className="badge-ok">Verified</span>
           </div>
@@ -246,6 +246,8 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
           .hiw-layout { display:flex; height:100vh; padding-block:0; }
           .hiw-pinned { display:grid; }
           .hiw-m { display:none; }
+          .hiw-rv-a, .hiw-rv-b { grid-area:1 / 1; }
+          .hiw-rv-b { opacity:0; }
         }
       `}</style>
       <div className="hiw-layout mx-auto max-w-[1200px] flex-col justify-center px-[var(--pad,24px)] py-16">

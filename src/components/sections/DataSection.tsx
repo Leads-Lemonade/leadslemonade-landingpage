@@ -86,8 +86,8 @@ export default function DataSection({ index, title, intro, sampleLine, panelHead
               <span className="w-16 shrink-0 text-right">{panelHead[2]}</span>
             </div>
             {fields.map((f) => (
-              <div key={f.name} className="flex h-11 items-center gap-4 border-b border-dotted border-[var(--color-rule)] last:border-b-0">
-                <p className="w-[140px] shrink-0 truncate text-[14px] lg:w-[220px]">{f.name}</p>
+              <div key={f.name} className="flex min-h-11 items-center gap-4 border-b border-dotted border-[var(--color-rule)] py-2 last:border-b-0">
+                <p className="w-[140px] shrink-0 text-[14px] lg:w-[220px]">{f.name}</p>
                 <div
                   className="h-[6px] flex-1 overflow-hidden rounded-[var(--radius-ctl,4px)] border border-[var(--color-rule)]"
                   style={{ background: "var(--hatch)" }}

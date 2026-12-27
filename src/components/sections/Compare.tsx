@@ -36,11 +36,11 @@ export default function Compare({ index, title, intro, columns, rows, sources }:
         <p className="cmp-reveal mt-4 max-w-[620px] text-[14px] leading-relaxed text-[var(--color-ink-2)]">{intro}</p>
 
         <div tabIndex={0} role="region" aria-labelledby="compare-h" className="cmp-reveal mt-10 overflow-x-auto rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)]">
-          <table className="w-full min-w-[960px] border-collapse text-left">
+          <table className="w-full min-w-[1080px] border-separate border-spacing-0 text-left">
             <thead>
               <tr>
                 {columns.map((c, i) => (
-                  <th key={i} scope="col" className="mono border-b border-[var(--color-rule)] px-4 py-2 text-[12px] font-medium whitespace-nowrap text-[var(--color-muted)]">
+                  <th key={i} scope="col" className={`mono border-b border-[var(--color-rule)] px-4 py-2 text-[12px] font-medium whitespace-nowrap text-[var(--color-muted)] ${i === 0 ? "sticky left-0 bg-[var(--color-card)]" : ""}`}>
                     {c}
                   </th>
                 ))}
@@ -48,8 +48,8 @@ export default function Compare({ index, title, intro, columns, rows, sources }:
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r[0]} className={r[0] === "LeadsLemonade" ? "bg-[var(--color-accent-tint)]" : undefined}>
-                  <th scope="row" className={`${td} text-[14px] font-semibold whitespace-nowrap`}>{r[0]}</th>
+                <tr key={r[0]} className={r[0] === "LeadsLemonade" ? "bg-[var(--color-accent-tint)]" : "bg-[var(--color-card)]"}>
+                  <th scope="row" className={`${td} sticky left-0 bg-inherit text-[14px] font-semibold whitespace-nowrap`}>{r[0]}</th>
                   {r.slice(1).map((v, i) => (
                     <td key={i} className={`${td} mono text-[13px] ${i < 2 ? "whitespace-nowrap" : ""}`}>{v}</td>
                   ))}

@@ -21,7 +21,7 @@
       "rows": [
         ["A. Lim", "Head of Sales", "Merlion Works", "a.lim@merlionworks.example", "Verified"],
         ["R. Ma", "Head of Sales", "Nusa Fintech", "r.ma@nusafintech.example", "Verified"],
-        ["D. Putri", "Head of Sales", "Kopi Labs", "Hidden until reveal", "Unverified"],
+        ["D. Putri", "Head of Sales", "Kopi Labs", "Cannot be revealed", "Unverified"],
         ["F. Tan", "Head of Sales", "Serai Logistics", "f.tan@serai.example", "Verified"]
       ],
       "footer": "1 to 4 of 52 · Reveal selected (3 credits)",

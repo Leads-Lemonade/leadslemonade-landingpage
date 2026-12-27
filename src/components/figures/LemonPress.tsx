@@ -19,7 +19,7 @@ export default function LemonPress() {
         type="button"
         aria-label="Play or pause the lemon press"
         aria-describedby="lp-art"
-        className="mx-auto block w-full max-w-[66%] cursor-pointer lg:max-w-[71vh]"
+        className="mx-auto block w-full max-w-[max(20vh,9rem)] cursor-pointer lg:max-w-[44vh]"
         dangerouslySetInnerHTML={ART}
       />
       <p data-readout className="mono mt-3 text-center">
