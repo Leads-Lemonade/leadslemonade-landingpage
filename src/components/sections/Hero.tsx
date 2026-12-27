@@ -158,7 +158,7 @@ export default function Hero({ titleLines, sub, primary, secondary, assurances, 
                         <td className={td}>{r[0]}</td>
                         <td className={td}>{r[1]}</td>
                         <td className={td}>{r[2]}</td>
-                        <td className={`${td} ${r[3] === "Hidden until reveal" ? "text-[var(--color-muted)]" : "mono"}`}>{r[3].replace(/^(.)[^@]*@/, "$1***@")}</td>
+                        <td className={`${td} ${r[3] === "Cannot be revealed" ? "text-[var(--color-muted)]" : "mono"}`}>{r[3].replace(/^(.)[^@]*@/, "$1***@")}</td>
                         <td className={td}>
                           <span className={r[4] === "Verified" ? "badge-ok" : "badge-warn"}>{r[4]}</span>
                         </td>

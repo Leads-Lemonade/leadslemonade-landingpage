@@ -97,7 +97,7 @@ export default function MaintenancePage() {
                 placeholder="you@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-10 min-w-0 flex-1 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-card)] px-3 text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-muted)]"
+                className="h-10 min-w-0 sm:flex-1 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-card)] px-3 text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-muted)]"
               />
               <button type="submit" disabled={isSubmitting} className="btn-primary whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-70">
                 {isSubmitting ? "Sending..." : "Join waitlist"}
