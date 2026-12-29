@@ -5,7 +5,7 @@ function url(path: string) { return `${BASE_URL.replace(/\/+$/, "")}/${path.repl
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(url(path), { ...init, credentials: "include", headers: { Accept: "application/json", ...(init.body ? { "Content-Type": "application/json" } : {}), ...init.headers } });
   const body = (await response.json()) as { success: boolean; data?: T; message?: string };
-  if (!response.ok || !body.success) throw new Error(body.message ?? "Authentication request failed");
+  if (!response.ok || !body.success) throw Object.assign(new Error(body.message ?? "Authentication request failed"), { status: response.status });
   return body.data as T;
 }
 export type AuthUser = { id: number; email: string; role: "ADMIN" };
