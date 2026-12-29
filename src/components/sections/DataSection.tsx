@@ -49,7 +49,7 @@ export default function DataSection({ index, title, intro, sampleLine, panelHead
 
   return (
     <section ref={ref} id="data" aria-labelledby="data-h" className="py-16 md:py-28">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-[var(--pad,24px)] lg:grid-cols-12 lg:gap-16">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-[var(--pad,24px)] lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-16 lg:gap-y-8">
         <div className="lg:col-span-5">
           <h2 id="data-h" className="data-reveal text-[clamp(26px,3.4vw,36px)] font-semibold">
             <span className="idx" aria-hidden="true">[{index}]</span> {title}
@@ -63,22 +63,9 @@ export default function DataSection({ index, title, intro, sampleLine, panelHead
               </li>
             ))}
           </ul>
-          <div className="data-reveal mt-8">
-            <h3 className="text-[15px] font-semibold">{statuses.title}</h3>
-            <dl className="mt-2">
-              {statuses.items.map((s) => (
-                <div key={s.label} className="flex items-start gap-3 border-b border-dotted border-[var(--color-rule)] py-3 last:border-b-0">
-                  <dt className="w-[88px] shrink-0">
-                    <span className={badges[s.label] ?? neutralChip}>{s.label}</span>
-                  </dt>
-                  <dd className="text-[14px] leading-relaxed text-[var(--color-ink-2)]">{s.body}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 lg:row-span-2">
           <div className="data-reveal rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] px-4">
             <div className="mono flex h-10 items-center gap-4 border-b border-[var(--color-rule)] text-[12px] text-[var(--color-muted)]">
               <span className="w-[140px] shrink-0 lg:w-[220px]">{panelHead[0]}</span>
@@ -106,6 +93,20 @@ export default function DataSection({ index, title, intro, sampleLine, panelHead
             ))}
           </div>
           <p className="data-reveal mono mt-3 text-[12px] text-[var(--color-muted)]">{sampleLine}</p>
+        </div>
+
+        <div className="data-reveal lg:col-span-5">
+          <h3 className="text-[15px] font-semibold">{statuses.title}</h3>
+          <dl className="mt-2">
+            {statuses.items.map((s) => (
+              <div key={s.label} className="flex items-start gap-3 border-b border-dotted border-[var(--color-rule)] py-3 last:border-b-0">
+                <dt className="w-[88px] shrink-0">
+                  <span className={badges[s.label] ?? neutralChip}>{s.label}</span>
+                </dt>
+                <dd className="text-[14px] leading-relaxed text-[var(--color-ink-2)]">{s.body}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
