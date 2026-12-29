@@ -108,8 +108,8 @@ export default async function BlogDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData) }}
       />
       <Navbar />
-      <main className="py-16">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-12 items-start">
+      <main className="pt-32 pb-24">
+        <div className="max-w-[1200px] px-[var(--pad,24px)] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-12 items-start">
           <BlogArticle post={post} />
           <div className="lg:sticky lg:top-32 space-y-8">
             <RelatedArticles posts={related} />
