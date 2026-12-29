@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-32 pb-24 px-8 max-w-7xl mx-auto">
+      <main className="pt-32 pb-24 px-[var(--pad,24px)] max-w-[1200px] mx-auto">
         {/* Hero */}
         <div className="mb-20 text-center md:text-left">
           <div
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
             style={{ background: "var(--color-card)", border: "1px solid var(--color-rule)" }}
           >
             <span
-              className="text-[10px] font-bold tracking-widest uppercase"
+              className="text-xs font-bold tracking-widest uppercase"
               style={{ color: "var(--color-muted)" }}
             >
               Legal Governance
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
             className="mt-8 flex items-center gap-4 text-sm font-medium"
             style={{ color: "var(--color-muted)" }}
           >
-            <span className="material-symbols-outlined text-sm">schedule</span>
+            <span className="material-symbols-outlined text-sm!">schedule</span>
             Last Updated: December 26, 2026
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
                   </span>
                   Introduction
                 </h2>
-                <div className="space-y-4 leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
+                <div className="max-w-[48ch] space-y-4 leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
                   <p>
                     Welcome to LeadsLemonade. This Privacy Policy describes how your personal
                     information is collected, used, and shared when you visit or use our SaaS
@@ -208,7 +208,7 @@ export default function PrivacyPolicyPage() {
                   </span>
                   Cookie Policy
                 </h2>
-                <p className="mb-6" style={{ color: "var(--color-ink-2)" }}>
+                <p className="max-w-[48ch] mb-6" style={{ color: "var(--color-ink-2)" }}>
                   We use &ldquo;cookies&rdquo; to collect information and improve our Services. You
                   have the option to either accept or refuse these cookies.
                 </p>
@@ -250,7 +250,7 @@ export default function PrivacyPolicyPage() {
                 Global Rights Compliance
               </h2>
               <div
-                className="p-8 rounded-xl border shadow-2xl"
+                className="p-8 rounded-xl border"
                 style={{
                   background: "var(--color-paper-2)",
                   borderColor: "var(--color-rule)",
@@ -259,7 +259,7 @@ export default function PrivacyPolicyPage() {
                 <h3 className="text-xl font-bold mb-4" style={{ color: "var(--color-ink)" }}>
                   Your rights
                 </h3>
-                <p className="mb-6 leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
+                <p className="max-w-[48ch] mb-6 leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
                   Regardless of your location, we provide high-standard protection for your data.
                   You have the right to access, rectify, delete, and restrict the processing of
                   your data.
@@ -285,10 +285,10 @@ export default function PrivacyPolicyPage() {
               <p className="mb-6 text-sm" style={{ color: "var(--color-ink-2)" }}>Have questions about our policy?</p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 font-bold transition-all duration-300 hover:gap-4"
+                className="inline-flex items-center gap-2 font-bold"
                 style={{ color: "var(--color-ink)" }}
               >
-                Contact Us
+                <span className="underline underline-offset-4">Contact Us</span>
                 <span className="material-symbols-outlined">arrow_forward</span>
               </Link>
             </div>
