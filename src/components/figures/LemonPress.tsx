@@ -22,8 +22,8 @@ export default function LemonPress() {
         className="mx-auto block w-full max-w-[max(20vh,9rem)] cursor-pointer lg:max-w-[44vh]"
         dangerouslySetInnerHTML={ART}
       />
-      <p data-readout className="mono mt-3 text-center">
-        lemon 1 · ready · 10 credits left
+      <p data-readout className="mono mt-3 min-h-8 text-center sm:min-h-0">
+        lemon 1 · ready · 10 credits left · tap to play
       </p>
       <p data-live role="status" aria-live="polite" className="sr-only" />
     </div>

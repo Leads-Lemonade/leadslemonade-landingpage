@@ -1,7 +1,8 @@
 // Module script of app-leadslemonade/docs/figures/lemon-press/lemon-press.html,
 // sha256 8892ede42145c4f4d52cfab266a8284872ec34e723fd1656cf64e32628190a9b.
 // Edits: types added; `mount` exported; the two closing lines that mounted it on #fig dropped, and so were four
-// constants the script never reads (CONE_Z0, RIM_Z, LEMON_TOP_Z, CONTACT_T), with one word of a comment to match.
+// constants the script never reads (CONE_Z0, RIM_Z, LEMON_TOP_Z, CONTACT_T), with one word of a comment to match;
+// the line under the figure also says what a tap does and when it is paused, and every tap redraws to show it at once.
 // Pure state model for the lemon press figure. A lemon is a lead; only a delivered good one costs a credit.
 const START_CREDITS = 10;
 
@@ -269,7 +270,7 @@ export function mount(stage: HTMLElement) {
     if (spending) set(ghost, "y", +coins[credits].firstElementChild!.getAttribute("y")! - 26 * ease(u / 0.7));
     place(ghost, spending ? 1 - span(0.35, 0.75) : 0);
 
-    const text = readout(state);
+    const text = readout(state) + ({ rest: " · tap to play", play: " · tap to pause", pause: " · paused, tap to play" } as Record<string, string>)[mode];
     if (line.textContent !== text) line.textContent = text;
   };
 
@@ -311,15 +312,16 @@ export function mount(stage: HTMLElement) {
     toured = true; // the reader has taken over
     if (mode === "play") {
       mode = "pause";
+      draw();
       halt();
       return;
     }
     if (mode === "rest") {
       [own, said] = [true, []];
       step();
-      draw();
     }
     mode = "play";
+    draw(); // not left to the next frame: none draws during the opening beat
     run();
   };
   const wake = () => (document.hidden ? halt() : run());
