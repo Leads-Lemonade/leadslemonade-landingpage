@@ -9,7 +9,7 @@ type Stage = { url: string; applied: string; reveal: string; credits: string; ex
 
 type Props = { index: string; title: string; steps: Step[]; demo: Demo; stage: Stage };
 
-const pinQuery = "(min-width: 48rem) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
+const pinQuery = "(min-width: 64rem) and (min-height: 880px) and (prefers-reduced-motion: no-preference)";
 
 const icons = {
   search: <><circle cx="9" cy="9" r="5.5" /><path d="M13.2 13.2 17 17" /></>,
@@ -77,7 +77,7 @@ function Visual({ i, demo, stage }: { i: number; demo: Demo; stage: Stage }) {
                     </span>
                   </td>
                   <td className="border-b border-[var(--color-rule)] px-2 py-2 whitespace-nowrap">{r[0]}</td>
-                  <td className="border-b border-[var(--color-rule)] px-2 py-2 whitespace-nowrap">{r[2]}</td>
+                  <td className="border-b border-[var(--color-rule)] px-2 py-2">{r[2]}</td>
                   <td className="border-b border-[var(--color-rule)] px-2 py-2">
                     <span className={r[4] === "Verified" ? "badge-ok" : "badge-warn"}>{r[4]}</span>
                   </td>
@@ -91,13 +91,13 @@ function Visual({ i, demo, stage }: { i: number; demo: Demo; stage: Stage }) {
   if (i === 3)
     return (
       <div>
-        <div className="grid gap-2">
+        <div className="grid grid-cols-1 gap-2">
           <div className="hiw-rv-a flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] px-4 py-3">
             <span className="text-[14px]">{demo.rows[0][0]}</span>
             <span className="btn-primary pointer-events-none text-[13px]">{stage.reveal}</span>
           </div>
           <div className="hiw-rv-b flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] px-4 py-3">
-            <span className="mono text-[13px]">{demo.rows[0][3]}</span>
+            <span className="mono text-[13px] [overflow-wrap:anywhere]">{demo.rows[0][3]}</span>
             <span className="badge-ok">Verified</span>
           </div>
         </div>
@@ -107,7 +107,7 @@ function Visual({ i, demo, stage }: { i: number; demo: Demo; stage: Stage }) {
   return (
     <div>
       <span className="btn-secondary pointer-events-none">{stage.export}</span>
-      <pre className="mono mt-3 overflow-x-auto rounded-[var(--radius-ctl,4px)] bg-[var(--color-paper-2)] p-3 text-[12px] leading-relaxed text-[var(--color-ink-2)]">
+      <pre className="mono mt-3 overflow-x-auto rounded-[var(--radius-ctl,4px)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-3 text-[12px] leading-relaxed text-[var(--color-ink-2)]">
         {["name,title,company,email", ...demo.rows.slice(0, 2).map((r) => [r[0], r[1], r[2], r[3]].join(","))].join("\n")}
       </pre>
     </div>
@@ -239,11 +239,9 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
   return (
     <section ref={ref} id="how" aria-labelledby="how-h" className="bg-[var(--color-paper)]">
       <style>{`
-        .hiw-caret { display:inline-block; width:1px; height:1.1em; margin-left:2px; background:var(--color-ink); vertical-align:text-bottom; animation:hiw-blink 1.1s steps(1) infinite; }
-        @keyframes hiw-blink { 50% { opacity:0 } }
-        @media (prefers-reduced-motion: reduce) { .hiw-caret { animation:none } }
+        .hiw-caret { display:inline-block; width:1px; height:1.1em; margin-left:2px; background:var(--color-ink); vertical-align:text-bottom; }
         @media ${pinQuery} {
-          .hiw-layout { display:flex; height:100vh; padding-block:0; }
+          .hiw-layout { display:flex; height:100vh; padding-block:72px 0; }
           .hiw-pinned { display:grid; }
           .hiw-m { display:none; }
           .hiw-rv-a, .hiw-rv-b { grid-area:1 / 1; }
@@ -264,10 +262,10 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
               {steps.map((s, i) => (
                 <li key={s.label} className="relative py-4">
                   <span className="hiw-node absolute top-[22px] -left-[30px] h-2 w-2 rounded-full border bg-[var(--color-rule)]" aria-hidden="true" />
-                  <p className="hiw-title text-[18px] font-semibold">
+                  <h3 className="hiw-title text-[18px] font-semibold">
                     <span className="mono mr-3 text-[12px] font-normal" aria-hidden="true">[0{i + 1}]</span>
                     {s.title}
-                  </p>
+                  </h3>
                   <p className="hiw-body mt-2 max-w-[400px] text-[14px] leading-relaxed text-[var(--color-ink-2)]">{s.body}</p>
                 </li>
               ))}
@@ -277,15 +275,15 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
             <StageFrame demo={demo} stage={stage} steps={steps} />
           </div>
         </div>
-        <div className="hiw-m">
+        <div className="hiw-m max-w-[620px]">
           {steps.map((s, i) => (
             <div key={s.label} className="border-b border-dotted border-[var(--color-rule)] py-6 last:border-b-0">
-              <p className="text-[17px] font-semibold">
+              <h3 className="text-[17px] font-semibold">
                 <span className="mono mr-3 text-[12px] font-normal text-[var(--color-muted)]" aria-hidden="true">[0{i + 1}]</span>
                 {s.title}
-              </p>
+              </h3>
               <p className="mt-2 text-[14px] leading-relaxed text-[var(--color-ink-2)]">{s.body}</p>
-              <div className="mt-4">
+              <div className="mt-4 rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-4">
                 <Visual i={i} demo={demo} stage={stage} />
               </div>
             </div>
