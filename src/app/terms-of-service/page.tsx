@@ -14,7 +14,7 @@ export default function TermsOfServicePage() {
   return (
     <>
       <Navbar />
-      <main className="pt-32 pb-24 px-6">
+      <main className="pt-32 pb-24 px-[var(--pad,24px)]">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="mb-16">
@@ -31,28 +31,23 @@ export default function TermsOfServicePage() {
           </div>
 
           {/* Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-12">
             {/* 1. Acceptance */}
-            <div className="md:col-span-12 p-8 rounded-2xl">
-              <div className="flex items-start gap-6">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 border"
-                  style={{ background: "var(--color-accent-tint)", borderColor: "var(--color-rule)" }}>
-                  <span className="material-symbols-outlined" style={{ color: "var(--color-muted)" }}>verified_user</span>
-                </div>
-                <div>
-                  <h2 className="text-xl font-bold mb-3" style={{ color: "var(--color-ink)" }}>1. Acceptance of Terms</h2>
-                  <p className="leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
-                    By accessing or using LeadsLemonade (&ldquo;the Service&rdquo;), you agree to be bound by these Terms
-                    of Service and all applicable laws and regulations. If you do not agree with any of these
-                    terms, you are prohibited from using or accessing this site. Our high-performance lead
-                    generation engine is provided subject to your compliance with these directives.
-                  </p>
-                </div>
-              </div>
+            <div className="md:col-span-12">
+              <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: "var(--color-ink)" }}>
+                <span className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>verified_user</span>
+                1. Acceptance of Terms
+              </h2>
+              <p className="max-w-[48ch] leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
+                By accessing or using LeadsLemonade (&ldquo;the Service&rdquo;), you agree to be bound by these Terms
+                of Service and all applicable laws and regulations. If you do not agree with any of these
+                terms, you are prohibited from using or accessing this site. Our high-performance lead
+                generation engine is provided subject to your compliance with these directives.
+              </p>
             </div>
 
             {/* 2. User Conduct */}
-            <div className="md:col-span-7 p-8 rounded-2xl">
+            <div className="md:col-span-7">
               <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: "var(--color-ink)" }}>
                 <span className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>gavel</span>
                 2. User Conduct
@@ -67,7 +62,7 @@ export default function TermsOfServicePage() {
                   "Attempting to bypass credit-based limitations",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-sm" style={{ color: "var(--color-ink-2)" }}>
-                    <span className="material-symbols-outlined text-[18px]" style={{ color: "var(--color-muted)" }}>check_circle</span>
+                    <span className="material-symbols-outlined text-[18px]!" style={{ color: "var(--color-muted)" }}>check_circle</span>
                     {item}
                   </li>
                 ))}
@@ -75,7 +70,7 @@ export default function TermsOfServicePage() {
             </div>
 
             {/* 3. IP Rights */}
-            <div className="md:col-span-5 p-8 rounded-2xl">
+            <div className="md:col-span-5">
               <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: "var(--color-ink)" }}>
                 <span className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>copyright</span>
                 3. IP Rights
@@ -91,11 +86,11 @@ export default function TermsOfServicePage() {
               style={{ borderLeftColor: "var(--color-muted)", background: "var(--color-card)" }}>
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
                 <div className="flex-1">
-                  <h2 className="text-2xl font-black mb-4 flex items-center gap-3" style={{ color: "var(--color-ink)" }}>
+                  <h2 className="text-xl font-black mb-4 flex items-center gap-3" style={{ color: "var(--color-ink)" }}>
                     <span className="material-symbols-outlined" style={{ color: "var(--color-muted)", fontVariationSettings: "'FILL' 1" }}>payments</span>
                     4. Billing and Credits
                   </h2>
-                  <p className="mb-6" style={{ color: "var(--color-ink-2)" }}>
+                  <p className="max-w-[48ch] mb-6" style={{ color: "var(--color-ink-2)" }}>
                     Credits are bought in one-time packs and do not expire. A credit is charged when you reveal an email marked Verified, or when an email you re-check comes back Verified. If a re-check confirms that the email bounced, the reveal credit returns to your balance, once.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -124,12 +119,12 @@ export default function TermsOfServicePage() {
             </div>
 
             {/* 5. Limitation of Liability */}
-            <div className="md:col-span-12 p-8 rounded-2xl">
+            <div className="md:col-span-12">
               <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: "var(--color-ink)" }}>
                 <span className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>shield</span>
                 5. Limitation of Liability
               </h2>
-              <p className="leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
+              <p className="max-w-[48ch] leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
                 In no event shall LeadsLemonade or its suppliers be liable for any damages (including,
                 without limitation, damages for loss of data or profit, or due to business interruption)
                 arising out of the use or inability to use the materials on LeadsLemonade&apos;s website,
@@ -144,10 +139,10 @@ export default function TermsOfServicePage() {
             <p className="mb-6 text-sm" style={{ color: "var(--color-ink-2)" }}>Have questions about our terms?</p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 font-bold transition-all duration-300 hover:gap-4"
+              className="inline-flex items-center gap-2 font-bold"
               style={{ color: "var(--color-ink)" }}
             >
-              Contact Us
+              <span className="underline underline-offset-4">Contact Us</span>
               <span className="material-symbols-outlined">arrow_forward</span>
             </Link>
           </div>
