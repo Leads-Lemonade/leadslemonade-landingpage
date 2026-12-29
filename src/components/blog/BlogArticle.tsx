@@ -1,4 +1,6 @@
+import Image from "next/image";
 import type { BlogPost, InlineNode } from "@/lib/blog-data";
+import { isValidImageUrl } from "@/lib/site";
 
 interface BlogArticleProps {
   post: BlogPost;
@@ -36,7 +38,7 @@ export default function BlogArticle({ post }: BlogArticleProps) {
       <header className="mb-10">
         <span
           className="inline-flex px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4"
-          style={{ background: "var(--color-paper-3)", color: "var(--color-accent)" }}
+          style={{ background: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
         >
           {post.category}
         </span>
@@ -61,18 +63,11 @@ export default function BlogArticle({ post }: BlogArticleProps) {
         </div>
       </header>
 
-      <div
-        className="aspect-[21/9] flex items-center justify-center border mb-10"
-        style={{
-          background: "linear-gradient(135deg, var(--color-paper-3), var(--color-paper))",
-          borderColor: "var(--color-rule)",
-          borderRadius: "var(--radius-card)",
-        }}
-      >
-        <span className="material-symbols-outlined text-6xl" style={{ color: "var(--color-muted)" }}>
-          image
-        </span>
-      </div>
+      {isValidImageUrl(post.image) && (
+        <div className="relative aspect-[21/9] mb-10">
+          <Image src={post.image} alt="" fill unoptimized className="object-cover rounded-[var(--radius-card)] outline outline-1 -outline-offset-1 outline-black/10" />
+        </div>
+      )}
 
       <nav
         className="p-6 border mb-10"
@@ -89,8 +84,7 @@ export default function BlogArticle({ post }: BlogArticleProps) {
             <li key={item.index} className={item.type === "h3" ? "pl-4" : ""}>
               <a
                 href={`#section-${item.index}`}
-                className="text-sm transition-colors hover:text-accent"
-                style={{ color: "var(--color-muted)" }}
+                className="text-sm text-muted transition-colors hover:text-ink"
               >
                 {item.text}
               </a>
@@ -103,7 +97,7 @@ export default function BlogArticle({ post }: BlogArticleProps) {
         {post.content.map((block, index) => {
           if (block.type === "ul") {
             return (
-              <ul key={index} className="list-disc space-y-2 pl-6 text-lg leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
+              <ul key={index} className="list-disc space-y-2 pl-6 text-lg leading-relaxed max-w-[48ch]" style={{ color: "var(--color-ink-2)" }}>
                 {block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>)}
               </ul>
             );
@@ -136,7 +130,7 @@ export default function BlogArticle({ post }: BlogArticleProps) {
           return (
             <p
               key={index}
-              className="text-lg leading-relaxed"
+              className="text-lg leading-relaxed max-w-[48ch]"
               style={{ color: "var(--color-ink-2)" }}
             >
               {content}

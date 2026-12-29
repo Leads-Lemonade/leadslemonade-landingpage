@@ -25,11 +25,11 @@ export default function RelatedArticles({ posts }: RelatedArticlesProps) {
             >
               <span
                 className="text-xs font-medium"
-                style={{ color: "var(--color-accent)" }}
+                style={{ color: "var(--color-ink-2)" }}
               >
                 {post.category}
               </span>
-              <p className="font-medium mt-1 transition-colors group-hover:text-accent">
+              <p className="font-medium mt-1 group-hover:underline">
                 {post.title}
               </p>
               <span className="text-xs mt-2 block" style={{ color: "var(--color-muted)" }}>
