@@ -49,7 +49,7 @@ export default function Navbar() {
       root.classList.toggle("is-compact", window.scrollY > 60);
 
       links.forEach((l, i) => {
-        const sec = document.querySelector(l.getAttribute("href") || "");
+        const sec = document.getElementById(l.hash.slice(1));
         if (!sec) return;
         ScrollTrigger.create({
           trigger: sec,
@@ -89,7 +89,7 @@ export default function Navbar() {
           <ul className="nv-list m-0 flex list-none gap-1 p-0">
             {navItems.map((it) => (
               <li key={it.id}>
-                <a href={`#${it.id}`} className="block rounded-[var(--radius-ctl,4px)] px-3 py-1.5 text-[14px] font-medium text-[var(--color-ink-2)] hover:text-[var(--color-ink)] aria-[current]:text-[var(--color-ink)]">
+                <a href={`/#${it.id}`} className="block rounded-[var(--radius-ctl,4px)] px-3 py-1.5 text-[14px] font-medium text-[var(--color-ink-2)] hover:text-[var(--color-ink)] aria-[current]:text-[var(--color-ink)]">
                   {it.label}
                 </a>
               </li>
@@ -134,7 +134,7 @@ export default function Navbar() {
           <ul className="m-0 list-none p-0">
             {navItems.map((it) => (
               <li key={it.id} className="border-b border-dotted border-[var(--color-rule)] last:border-b-0">
-                <a href={`#${it.id}`} className="block py-3 text-[15px]" onClick={() => setOpen(false)}>
+                <a href={`/#${it.id}`} className="block py-3 text-[15px]" onClick={() => setOpen(false)}>
                   {it.label}
                 </a>
               </li>

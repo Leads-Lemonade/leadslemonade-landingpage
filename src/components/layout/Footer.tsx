@@ -23,7 +23,7 @@ export default function Footer() {
                 <ul className="mt-3 list-none space-y-2 p-0">
                   {col.links.map((l) => (
                     <li key={l.href}>
-                      {l.href.startsWith("#") ? (
+                      {l.href.startsWith("/#") ? (
                         <a href={l.href} className="text-[14px] text-[var(--color-ink-2)] hover:text-[var(--color-ink)]">{l.label}</a>
                       ) : (
                         <Link href={l.href} className="text-[14px] text-[var(--color-ink-2)] hover:text-[var(--color-ink)]">{l.label}</Link>

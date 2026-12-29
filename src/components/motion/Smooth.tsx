@@ -31,8 +31,8 @@ export default function Smooth() {
     const onClick = (e: MouseEvent) => {
       // A modified click asks for a new tab or window: leave the address and focus of this one alone.
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element | null)?.closest?.<HTMLElement>('a[href^="#"]');
-      const hash = a?.getAttribute("href");
+      const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]');
+      const hash = a?.hash;
       if (!hash || hash === "#") return;
       const target = document.querySelector<HTMLElement>(hash);
       if (!target) return;
