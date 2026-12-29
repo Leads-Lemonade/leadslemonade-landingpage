@@ -30,8 +30,6 @@ export default function Hero({ titleLines, sub, primary, secondary, assurances, 
   useGSAP(
     () => {
       if (reduced()) return;
-      gsap.from(".ln > span", { yPercent: 135, duration: 1.4, stagger: 0.1, ease: "expo.out" });
-      gsap.from(".hero-sub, .hero-cta, .hero-assure", { y: 14, opacity: 0, duration: 1.2, stagger: 0.08, ease: "expo.out", delay: 0.4, clearProps: "transform" });
       // The query types itself over the prompt once, on a clock. The markup is the finished state and no text depends on scroll, so a reload anywhere ends readable.
       gsap.from(".hero-ch", { opacity: 0, duration: 0.05, stagger: { amount: 0.8 }, delay: 0.6 });
       gsap.from(".hero-ph", { opacity: 1, duration: 0.05, delay: 0.6 });
@@ -46,12 +44,14 @@ export default function Hero({ titleLines, sub, primary, secondary, assurances, 
   return (
     <section ref={ref} id="hero" aria-labelledby="hero-h" className="flex min-h-screen flex-col pt-22 pb-6">
       <style>{`
-        .hero-caret { display:inline-block; width:1px; height:1.1em; margin-left:2px; background:var(--color-ink); vertical-align:text-bottom; animation:hero-blink 1.1s steps(1) infinite; }
+        .hero-caret { display:inline-block; width:1px; height:1.1em; margin-left:2px; background:var(--color-ink); vertical-align:text-bottom; animation:hero-blink 1.1s steps(1) 4; }
         @keyframes hero-blink { 50% { opacity:0 } }
         @media (prefers-reduced-motion: reduce) { .hero-caret { animation:none } }
-        @keyframes hero-widen { from { width:72% } }
-        @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-          .hero-panel { animation:hero-widen linear both; animation-timeline:scroll(root); animation-range:0 50vh; }
+        @media (prefers-reduced-motion: no-preference) {
+          #hero-h, .hero-sub, .hero-cta, .hero-assure { animation: fade-up .3s ease-out both; }
+          .hero-sub { animation-delay: .1s; }
+          .hero-cta { animation-delay: .2s; }
+          .hero-assure { animation-delay: .3s; }
         }
       `}</style>
       <div className="mx-auto grid w-full max-w-[1200px] flex-1 content-center items-center gap-4 px-[var(--pad,24px)] lg:grid-cols-12 lg:gap-10">
@@ -84,7 +84,7 @@ export default function Hero({ titleLines, sub, primary, secondary, assurances, 
         </div>
       </div>
 
-      <div className="mx-auto mt-4 w-full max-w-[1200px] px-[var(--pad,24px)] lg:mt-8">
+      <div className="mx-auto mt-4 w-full max-w-[1200px] px-[var(--pad,24px)]">
         <div className="hero-panel mx-auto w-full rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] [box-shadow:var(--shadow-lift)]">
           <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-[var(--color-rule)] px-4 py-3">
             <p className="relative text-[16px]">
@@ -100,20 +100,20 @@ export default function Hero({ titleLines, sub, primary, secondary, assurances, 
             </p>
             <p className="mono">{demo.note}</p>
           </div>
-          <div className="flex flex-wrap gap-2 px-4 pt-3 pb-1">
+          <div className="flex flex-wrap items-center gap-2 px-4 py-3">
             {demo.filters.map((f) => (
               <span key={f} className="mono rounded-[var(--radius-ctl,4px)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-2 py-0.5 text-[12px]">
                 {f}
               </span>
             ))}
+            <p className="mono md:ml-auto">{demo.status}</p>
           </div>
-          <p className="mono px-4 py-2">{demo.status}</p>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr>
                   {demo.columns.map((c, i) => (
-                    <th key={c} className={`mono border-y border-[var(--color-rule)] px-4 py-2 text-[11px] font-medium whitespace-nowrap text-[var(--color-muted)] ${i > 0 && i < 4 ? wide : ""}`}>
+                    <th key={c} className={`mono border-y border-[var(--color-rule)] px-4 py-2 text-xs font-medium whitespace-nowrap text-[var(--color-muted)] ${i > 0 && i < 4 ? wide : ""}`}>
                       {c}
                     </th>
                   ))}
