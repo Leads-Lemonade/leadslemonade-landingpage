@@ -26,7 +26,7 @@ export default function BlogPageClient() {
   const [categories, setCategories] = useState<PublicCategoryOption[]>([]);
   const [pagination, setPagination] = useState({ page: 1, total: 0, totalPages: 1 });
   const [status, setStatus] = useState<Status>("loading");
-  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const requestSequence = useRef(0);
 
   useEffect(() => {
@@ -66,7 +66,6 @@ export default function BlogPageClient() {
     const sequence = ++requestSequence.current;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- loading reset must run on every fetch; moving it would change behavior
     setStatus("loading");
-    setError(null);
     const selectedCategory = categories.find(
       (item) => item.name === activeCategory || item.slug === activeCategory,
     );
@@ -84,22 +83,20 @@ export default function BlogPageClient() {
         if (controller.signal.aborted || sequence !== requestSequence.current) return;
         setPosts(result.posts);
         setPagination({ page: result.page, total: result.total, totalPages: result.totalPages });
-        setCategories(categoryOptions);
+        if (categoryOptions.length > 0) setCategories(categoryOptions);
         setStatus("ready");
       })
-      .catch((err: unknown) => {
+      .catch(() => {
         if (controller.signal.aborted || sequence !== requestSequence.current) return;
-        setError(err instanceof Error ? err.message : "Failed to load articles.");
         setStatus("error");
       });
 
     return () => controller.abort();
-  }, [activeCategory, categories, page, querySearch]);
+  }, [activeCategory, attempt, categories, page, querySearch]);
 
   const featured = posts[0];
   const filtered = featured ? posts.filter((post) => post.slug !== featured.slug) : [];
-  const counts: Record<string, number> = { All: pagination.total };
-  if (activeCategory !== "All") counts[activeCategory] = pagination.total;
+  const counts: Record<string, number> = status === "ready" ? { All: pagination.total, [activeCategory]: pagination.total } : {};
 
   function selectCategory(category: string) {
     setActiveCategory(category);
@@ -113,18 +110,18 @@ export default function BlogPageClient() {
   return (
     <div>
       <BlogHero title="Insights, Strategies & Growth Systems" description="Learn AI automation, lead generation, GTM strategy, and revenue optimization." value={search} onChange={setSearch} />
-      <section className="pb-6"><div className="max-w-7xl mx-auto px-4"><CategoryFilter categories={categories.map((category) => category.name as Category)} active={activeCategory} onSelect={selectCategory} counts={counts} /></div></section>
-      {status === "loading" && <section className="py-24"><div className="max-w-7xl mx-auto px-4"><p style={{ color: "var(--color-muted)" }}>Loading articles…</p></div></section>}
-      {status === "error" && <section className="py-24"><div className="max-w-7xl mx-auto px-4"><p style={{ color: "var(--color-muted)" }}>{error ?? "Something went wrong. Please try again later."}</p></div></section>}
-      {status === "ready" && posts.length === 0 && <section className="py-24"><div className="max-w-7xl mx-auto px-4"><p style={{ color: "var(--color-muted)" }}>No articles match your search.</p></div></section>}
-      {status === "ready" && posts.length > 0 && <>
-        <section className="py-12"><div className="max-w-7xl mx-auto px-4"><FeaturedBlog post={featured} /></div></section>
-        <section className="pb-24"><div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-2xl font-bold tracking-tight mb-8" style={{ fontFamily: "var(--font-display)" }}>Latest articles</h2>
-          {filtered.length > 0 ? <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{filtered.map((post) => <BlogCard key={post.slug} post={post} />)}</div> : <p style={{ color: "var(--color-muted)" }}>No articles match your search.</p>}
-          {pagination.totalPages > 1 && <div className="mt-10 flex items-center justify-center gap-4 text-sm"><button type="button" onClick={() => goToPage(page - 1)} disabled={page <= 1} className="px-3 py-2 border disabled:opacity-40" style={{ borderColor: "var(--color-rule)" }}>Previous</button><span style={{ color: "var(--color-muted)" }}>Page {page} of {pagination.totalPages}</span><button type="button" onClick={() => goToPage(page + 1)} disabled={page >= pagination.totalPages} className="px-3 py-2 border disabled:opacity-40" style={{ borderColor: "var(--color-rule)" }}>Next</button></div>}
+      <section className="pb-6"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><CategoryFilter categories={categories.map((category) => category.name as Category)} active={activeCategory} onSelect={selectCategory} counts={counts} /></div></section>
+      {status === "loading" && posts.length === 0 && <section className="py-24"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><p style={{ color: "var(--color-muted)" }}>Loading articles…</p></div></section>}
+      {status === "error" && <section className="py-24"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><p style={{ color: "var(--color-muted)" }}>Unable to load articles. Check your connection and reload the page.</p><button type="button" className="btn-secondary mt-4" onClick={() => setAttempt((n) => n + 1)}>Try again</button></div></section>}
+      {status === "ready" && posts.length === 0 && <section className="py-24"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><p style={{ color: "var(--color-muted)" }}>{querySearch || activeCategory !== "All" ? "No articles match. Clear the search box or select All." : "No articles yet."}</p></div></section>}
+      {status !== "error" && posts.length > 0 && <div aria-busy={status === "loading"}>
+        <section className="py-12"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><FeaturedBlog post={featured} /></div></section>
+        <section className="pb-24"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]">
+          {filtered.length > 0 && <h2 className="text-2xl font-bold tracking-tight mb-8" style={{ fontFamily: "var(--font-display)" }}>Latest articles</h2>}
+          {filtered.length > 0 && <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{filtered.map((post) => <BlogCard key={post.slug} post={post} />)}</div>}
+          {pagination.totalPages > 1 && <div className="mt-10 flex items-center justify-center gap-4 text-sm"><button type="button" onClick={() => goToPage(page - 1)} disabled={page <= 1} className="btn-secondary disabled:opacity-40">Previous</button><span className="tabular-nums" style={{ color: "var(--color-muted)" }}>Page {page} of {pagination.totalPages}</span><button type="button" onClick={() => goToPage(page + 1)} disabled={page >= pagination.totalPages} className="btn-secondary disabled:opacity-40">Next</button></div>}
         </div></section>
-      </>}
+      </div>}
     </div>
   );
 }
