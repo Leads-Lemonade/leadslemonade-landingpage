@@ -17,7 +17,7 @@ export default function MaintenancePage() {
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
-      setError("Failed to subscribe. Please contact support@leadslemonade.com.");
+      setError("Unable to join the waitlist. Email support@leadslemonade.com.");
       return;
     }
 
@@ -53,7 +53,7 @@ export default function MaintenancePage() {
         setSubmitted(true);
         track("waitlist_signup_completed", tags);
       } else {
-        setError(result.message || "Failed to subscribe.");
+        setError("Unable to join the waitlist. Try again, or email support@leadslemonade.com.");
       }
     } catch {
       setError("Failed to connect. Please try again.");
@@ -97,10 +97,10 @@ export default function MaintenancePage() {
                 placeholder="you@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-10 min-w-0 sm:flex-1 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-card)] px-3 text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-muted)]"
+                className="h-10 min-w-0 sm:flex-1 rounded-[var(--radius-input)] border border-[var(--color-muted)] bg-[var(--color-card)] px-3 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)]"
               />
               <button type="submit" disabled={isSubmitting} className="btn-primary whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-70">
-                {isSubmitting ? "Sending..." : "Join waitlist"}
+                {isSubmitting ? "Sending…" : "Join the waitlist"}
               </button>
             </form>
           )}
