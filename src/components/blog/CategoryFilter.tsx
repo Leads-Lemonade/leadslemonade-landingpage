@@ -11,12 +11,13 @@ export default function CategoryFilter({ categories, active, onSelect, counts }:
   const items = ["All", ...categories];
 
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-2">
+    <div className="flex flex-wrap items-center gap-2">
       {items.map((item) => {
         const isActive = active === item;
         return (
           <button
             key={item}
+            aria-pressed={isActive}
             onClick={() => onSelect(item)}
             className="shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors"
             style={
@@ -24,6 +25,7 @@ export default function CategoryFilter({ categories, active, onSelect, counts }:
                 ? {
                     background: "var(--color-accent)",
                     color: "var(--color-accent-ink)",
+                    border: "1px solid var(--color-ink)",
                   }
                 : {
                     background: "var(--color-paper-2)",
@@ -34,7 +36,7 @@ export default function CategoryFilter({ categories, active, onSelect, counts }:
           >
             {item}
             {counts[item] !== undefined && (
-              <span className="ml-2 text-xs opacity-70">{counts[item]}</span>
+              <span className="ml-2 text-xs">{counts[item]}</span>
             )}
           </button>
         );
