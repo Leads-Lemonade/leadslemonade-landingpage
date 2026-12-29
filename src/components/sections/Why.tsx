@@ -150,8 +150,11 @@ export default function Why({ index, title, cards }: Props) {
       const stack = section.querySelector<HTMLElement>(".why-stack")!;
       const items = gsap.utils.toArray<HTMLElement>(".why-card");
       const progress = items.map(() => 0);
-      const apply = () =>
-        items.forEach((c, i) => gsap.set(c, { scale: 1 - 0.04 * progress.slice(i + 1).reduce((a, b) => a + b, 0) }));
+      const apply = () => {
+        // In a short window the cards are not sticky, so nothing stacks on them and they keep their full size.
+        const k = getComputedStyle(items[0]).position === "sticky" ? 0.04 : 0;
+        items.forEach((c, i) => gsap.set(c, { scale: 1 - k * progress.slice(i + 1).reduce((a, b) => a + b, 0) }));
+      };
       const topOf = (i: number) => {
         let y = stack.getBoundingClientRect().top + scrollY;
         for (let k = 0; k < i; k++) y += items[k].offsetHeight + parseFloat(getComputedStyle(items[k]).marginBottom);
@@ -191,11 +194,10 @@ export default function Why({ index, title, cards }: Props) {
             return (
               <article
                 key={c.n}
-                className={`why-card grid grid-cols-1 gap-8 rounded-[var(--radius-card)] border border-[var(--color-rule)] p-8 md:grid-cols-12 ${
+                className={`why-card grid grid-cols-1 gap-8 rounded-[var(--radius-card)] border border-[var(--color-rule)] p-8 md:grid-cols-12 [@media(min-height:700px)]:sticky ${
                   i === 0 ? "bg-[var(--color-accent-tint)]" : "bg-[var(--color-card)]"
                 }`}
                 style={{
-                  position: "sticky",
                   top: `calc(96px + ${i * 16}px)`,
                   marginBottom: i < cards.length - 1 ? `calc(24px + ${(cards.length - 1 - i) * 16}px)` : 0,
                   transformOrigin: "50% 0",
