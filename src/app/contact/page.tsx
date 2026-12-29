@@ -40,10 +40,10 @@ export default function ContactPage() {
       if (result.success) {
         setSubmitted(true);
       } else {
-        setError(result.message || "Something went wrong.");
+        setError(`Message not sent. Try again, or email ${supportEmail}.`);
       }
     } catch {
-      setError("Failed to send message. Please try again.");
+      setError(`Message not sent. Try again, or email ${supportEmail}.`);
     } finally {
       setIsSubmitting(false);
     }
@@ -59,7 +59,7 @@ export default function ContactPage() {
           style={{ background: "color-mix(in oklch, var(--color-accent) 5%, transparent)", filter: "blur(120px)" }}
         />
 
-        <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+        <div className="max-w-[1200px] mx-auto px-[var(--pad,24px)] grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           {/* Left: Contact Info */}
           <div className="lg:col-span-5 space-y-12">
             <div className="space-y-6">
@@ -89,7 +89,7 @@ export default function ContactPage() {
                   className="flex items-start gap-4 p-6 rounded-xl border"
                   style={{ background: "var(--color-card)", borderColor: "var(--color-rule)" }}
                 >
-                  <div className="w-12 h-12 rounded-lg flex items-center justify-center"
+                  <div className="w-12 h-12 rounded-lg hidden sm:flex items-center justify-center"
                     style={{ background: contact.iconBg }}>
                     <span className="material-symbols-outlined" style={{ color: contact.accent }}>
                       {contact.icon}
@@ -109,8 +109,7 @@ export default function ContactPage() {
           {/* Right: Contact Form */}
           <div className="lg:col-span-7">
             <div
-              className="glass-card p-10 md:p-12 rounded-3xl border"
-              style={{ borderColor: "color-mix(in oklch, var(--color-rule) 40%, transparent)" }}
+              className="p-10 md:p-12 rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)]"
             >
               <h2 className="text-2xl font-bold mb-8 tracking-tight" style={{ color: "var(--color-ink)" }}>
                 Send us a message
@@ -126,11 +125,11 @@ export default function ContactPage() {
                     className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
                     style={{ background: "var(--color-ok-bg)" }}
                   >
-                    <span className="material-symbols-outlined text-3xl" style={{ color: "var(--color-ok-fg)", fontVariationSettings: "'FILL' 1" }}>
+                    <span className="material-symbols-outlined text-3xl!" style={{ color: "var(--color-ok-fg)", fontVariationSettings: "'FILL' 1" }}>
                       check_circle
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold mb-4" style={{ color: "var(--color-ink)" }}>Message Transmitted</h3>
+                  <h3 className="text-2xl font-bold mb-4" style={{ color: "var(--color-ink)" }}>Message sent</h3>
                   <p style={{ color: "var(--color-muted)" }}>We&apos;ll get back to you shortly.</p>
                 </div>
               ) : (
@@ -147,7 +146,7 @@ export default function ContactPage() {
                       placeholder="John Doe"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="w-full rounded-xl px-4 py-4 outline-none transition-all placeholder:text-muted"
+                      className="w-full rounded-[var(--radius-input)] px-4 py-4 outline-none transition-[border-color,box-shadow] placeholder:text-muted"
                       style={{
                         background: "var(--color-paper-2)",
                         border: "1px solid var(--color-muted)",
@@ -176,7 +175,7 @@ export default function ContactPage() {
                       placeholder="john@company.com"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      className="w-full rounded-xl px-4 py-4 outline-none transition-all placeholder:text-muted"
+                      className="w-full rounded-[var(--radius-input)] px-4 py-4 outline-none transition-[border-color,box-shadow] placeholder:text-muted"
                       style={{
                         background: "var(--color-paper-2)",
                         border: "1px solid var(--color-muted)",
@@ -204,7 +203,7 @@ export default function ContactPage() {
                       placeholder="How can LeadsLemonade help you scale?"
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      className="w-full rounded-xl px-4 py-4 outline-none transition-all resize-none placeholder:text-muted"
+                      className="w-full rounded-[var(--radius-input)] px-4 py-4 outline-none transition-[border-color,box-shadow] resize-none placeholder:text-muted"
                       style={{
                         background: "var(--color-paper-2)",
                         border: "1px solid var(--color-muted)",
@@ -225,20 +224,13 @@ export default function ContactPage() {
                     type="submit"
                     disabled={isSubmitting}
                     id="contact-submit-btn"
-                    className="w-full py-5 rounded-xl font-black text-sm uppercase tracking-widest active:scale-[0.98] transition-all"
-                    style={{
-                      background: "var(--color-accent)",
-                      color: "var(--color-accent-ink)",
-                      boxShadow: "0 4px 20px color-mix(in oklch, var(--color-accent) 15%, transparent)",
-                      opacity: isSubmitting ? 0.7 : 1,
-                      cursor: isSubmitting ? "not-allowed" : "pointer"
-                    }}
+                    className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    {isSubmitting ? "Sending..." : "Send message"}
+                    {isSubmitting ? "Sending…" : "Send message"}
                   </button>
                   {error && <p role="alert" className="text-center text-sm" style={{ color: "var(--color-warn-fg)" }}>{error}</p>}
-                  <p className="text-center text-xs uppercase tracking-tighter" style={{ color: "var(--color-muted)" }}>
-                    By sending this form, you agree to our <Link href="/privacy-policy" className="underline">data processing terms</Link>.
+                  <p className="text-center text-xs" style={{ color: "var(--color-muted)" }}>
+                    By sending this form, you agree to our <Link href="/privacy-policy" className="underline">privacy policy</Link>.
                   </p>
                 </form>
               )}
