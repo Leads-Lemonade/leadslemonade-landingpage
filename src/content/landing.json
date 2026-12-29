@@ -182,7 +182,7 @@
   "footer": {
     "tagline": "Verified B2B emails. Pay per reveal. Credits never expire.",
     "columns": [
-      { "title": "Product", "links": [{ "label": "How it works", "href": "#how" }, { "label": "Pricing", "href": "#pricing" }, { "label": "Data", "href": "#data" }] },
+      { "title": "Product", "links": [{ "label": "How it works", "href": "/#how" }, { "label": "Pricing", "href": "/#pricing" }, { "label": "Data", "href": "/#data" }] },
       { "title": "Company", "links": [{ "label": "Blog", "href": "/blog" }, { "label": "Contact", "href": "/contact" }] },
       { "title": "Legal", "links": [{ "label": "Privacy policy", "href": "/privacy-policy" }, { "label": "Terms of service", "href": "/terms-of-service" }] }
     ],
