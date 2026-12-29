@@ -13,7 +13,7 @@ export default function Faq({ index, title, items }: Props) {
               <summary className="cursor-pointer py-4 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ink)]">
                 {it.q}
               </summary>
-              <p className="max-w-[620px] pb-4 text-[14px] leading-relaxed text-[var(--color-ink-2)]">{it.a}</p>
+              <p className="max-w-[48ch] pb-4 text-[14px] leading-relaxed text-[var(--color-ink-2)]">{it.a}</p>
             </details>
           ))}
         </div>

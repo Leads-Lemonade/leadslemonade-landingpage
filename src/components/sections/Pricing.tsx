@@ -44,7 +44,7 @@ export default function Pricing({ index, title, intro, tiers, note, credits }: P
         <h2 id="pricing-h" className="pr-reveal text-[clamp(26px,3.4vw,36px)] font-semibold">
           <span className="idx" aria-hidden="true">[{index}]</span> {title}
         </h2>
-        <p className="pr-reveal mt-4 max-w-[620px] text-[14px] leading-relaxed text-[var(--color-ink-2)]">{intro}</p>
+        <p className="pr-reveal mt-4 max-w-[48ch] text-[14px] leading-relaxed text-[var(--color-ink-2)]">{intro}</p>
 
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
           {tiers.map((t) => (
