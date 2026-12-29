@@ -47,16 +47,7 @@ export default function PrivacySidebar() {
           <a
             key={s.id}
             href={`#${s.id}`}
-            onClick={(e) => {
-              e.preventDefault();
-              const element = document.getElementById(s.id);
-              if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
-                setActiveId(s.id);
-                window.history.pushState(null, "", `#${s.id}`);
-              }
-            }}
-            className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer${isActive ? "" : " hover:bg-paper-2"}`}
+            className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200 cursor-pointer${isActive ? "" : " hover:bg-paper-2"}`}
             style={
               isActive
                 ? {
