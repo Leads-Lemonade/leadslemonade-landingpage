@@ -8,7 +8,7 @@ interface BlogHeroProps {
 export default function BlogHero({ title, description, value, onChange }: BlogHeroProps) {
   return (
     <section className="relative pt-32 pb-16">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
           <div>
             <h1
@@ -17,7 +17,6 @@ export default function BlogHero({ title, description, value, onChange }: BlogHe
                 fontSize: "clamp(2.5rem, 5vw + 1rem, 4.5rem)",
                 letterSpacing: "-0.03em",
                 lineHeight: 1.05,
-                fontFamily: "var(--font-display)",
               }}
             >
               {title}
@@ -31,7 +30,7 @@ export default function BlogHero({ title, description, value, onChange }: BlogHe
             <div className="relative w-full max-w-md">
               <span
                 aria-hidden="true"
-                className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[20px]"
+                className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[20px]!"
                 style={{ color: "var(--color-muted)" }}
               >
                 search
@@ -41,11 +40,11 @@ export default function BlogHero({ title, description, value, onChange }: BlogHe
                 aria-label="Search articles"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                placeholder="Search articles..."
-                className="w-full pl-11 pr-4 py-3 border focus:outline-none focus:ring-2 transition-colors"
+                placeholder="Search articles…"
+                className="w-full pl-11 pr-4 py-3 border focus:outline-none focus:ring-2 transition-colors placeholder:text-muted"
                 style={{
                   background: "var(--color-paper-2)",
-                  borderColor: "var(--color-rule)",
+                  borderColor: "var(--color-muted)",
                   borderRadius: "var(--radius-input)",
                   color: "var(--color-ink)",
                   "--tw-ring-color": "var(--color-accent)",
