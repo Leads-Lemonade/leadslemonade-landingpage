@@ -7,6 +7,7 @@ import { useState } from "react";
 
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
 const supportEmail = "support@leadslemonade.com";
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
@@ -16,7 +17,7 @@ export default function ContactPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!accessKey) return;
+    if (!accessKey || isSubmitting) return;
     setIsSubmitting(true);
     setError("");
 
@@ -129,7 +130,7 @@ export default function ContactPage() {
                       check_circle
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold mb-4" style={{ color: "var(--color-ink)" }}>Message sent</h3>
+                  <h3 ref={focusOnMount} tabIndex={-1} className="text-2xl font-bold mb-4" style={{ color: "var(--color-ink)" }}>Message sent</h3>
                   <p style={{ color: "var(--color-muted)" }}>We&apos;ll get back to you shortly.</p>
                 </div>
               ) : (
@@ -222,9 +223,9 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+                    aria-disabled={isSubmitting}
                     id="contact-submit-btn"
-                    className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70"
+                    className="btn-primary w-full aria-disabled:cursor-not-allowed aria-disabled:opacity-70"
                   >
                     {isSubmitting ? "Sending…" : "Send message"}
                   </button>
