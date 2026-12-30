@@ -92,7 +92,7 @@ export default function ContactPage() {
                 >
                   <div className="w-12 h-12 rounded-lg hidden sm:flex items-center justify-center"
                     style={{ background: contact.iconBg }}>
-                    <span className="material-symbols-outlined" style={{ color: contact.accent }}>
+                    <span aria-hidden="true" className="material-symbols-outlined" style={{ color: contact.accent }}>
                       {contact.icon}
                     </span>
                   </div>
@@ -126,7 +126,7 @@ export default function ContactPage() {
                     className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
                     style={{ background: "var(--color-ok-bg)" }}
                   >
-                    <span className="material-symbols-outlined text-3xl!" style={{ color: "var(--color-ok-fg)", fontVariationSettings: "'FILL' 1" }}>
+                    <span aria-hidden="true" className="material-symbols-outlined text-3xl!" style={{ color: "var(--color-ok-fg)", fontVariationSettings: "'FILL' 1" }}>
                       check_circle
                     </span>
                   </div>

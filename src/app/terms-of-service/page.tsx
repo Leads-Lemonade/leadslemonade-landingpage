@@ -35,7 +35,7 @@ export default function TermsOfServicePage() {
             {/* 1. Acceptance */}
             <div className="md:col-span-12">
               <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: "var(--color-ink)" }}>
-                <span className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>verified_user</span>
+                <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>verified_user</span>
                 1. Acceptance of Terms
               </h2>
               <p className="max-w-[48ch] leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
@@ -49,7 +49,7 @@ export default function TermsOfServicePage() {
             {/* 2. User Conduct */}
             <div className="md:col-span-7">
               <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: "var(--color-ink)" }}>
-                <span className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>gavel</span>
+                <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>gavel</span>
                 2. User Conduct
               </h2>
               <p className="leading-relaxed text-sm mb-4" style={{ color: "var(--color-ink-2)" }}>
@@ -62,7 +62,7 @@ export default function TermsOfServicePage() {
                   "Attempting to bypass credit-based limitations",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-sm" style={{ color: "var(--color-ink-2)" }}>
-                    <span className="material-symbols-outlined text-[18px]!" style={{ color: "var(--color-muted)" }}>check_circle</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-[18px]!" style={{ color: "var(--color-muted)" }}>check_circle</span>
                     {item}
                   </li>
                 ))}
@@ -72,7 +72,7 @@ export default function TermsOfServicePage() {
             {/* 3. IP Rights */}
             <div className="md:col-span-5">
               <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: "var(--color-ink)" }}>
-                <span className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>copyright</span>
+                <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>copyright</span>
                 3. IP Rights
               </h2>
               <p className="leading-relaxed text-sm" style={{ color: "var(--color-ink-2)" }}>
@@ -87,7 +87,7 @@ export default function TermsOfServicePage() {
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
                 <div className="flex-1">
                   <h2 className="text-xl font-black mb-4 flex items-center gap-3" style={{ color: "var(--color-ink)" }}>
-                    <span className="material-symbols-outlined" style={{ color: "var(--color-muted)", fontVariationSettings: "'FILL' 1" }}>payments</span>
+                    <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "var(--color-muted)", fontVariationSettings: "'FILL' 1" }}>payments</span>
                     4. Billing and Credits
                   </h2>
                   <p className="max-w-[48ch] mb-6" style={{ color: "var(--color-ink-2)" }}>
@@ -121,7 +121,7 @@ export default function TermsOfServicePage() {
             {/* 5. Limitation of Liability */}
             <div className="md:col-span-12">
               <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: "var(--color-ink)" }}>
-                <span className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>shield</span>
+                <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "var(--color-accent-deep)" }}>shield</span>
                 5. Limitation of Liability
               </h2>
               <p className="max-w-[48ch] leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
@@ -143,7 +143,7 @@ export default function TermsOfServicePage() {
               style={{ color: "var(--color-ink)" }}
             >
               <span className="underline underline-offset-4">Contact Us</span>
-              <span className="material-symbols-outlined">arrow_forward</span>
+              <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
             </Link>
           </div>
         </div>

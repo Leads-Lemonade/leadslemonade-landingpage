@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
             className="mt-8 flex items-center gap-4 text-sm font-medium"
             style={{ color: "var(--color-muted)" }}
           >
-            <span className="material-symbols-outlined text-sm!">schedule</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm!">schedule</span>
             Last Updated: December 26, 2026
           </div>
         </div>
@@ -122,6 +122,7 @@ export default function PrivacyPolicyPage() {
                       style={{ background: item.iconBg }}
                     >
                       <span
+                        aria-hidden="true"
                         className="material-symbols-outlined"
                         style={{ color: item.accent }}
                       >
@@ -174,6 +175,7 @@ export default function PrivacyPolicyPage() {
                   ].map((item) => (
                     <li key={item.title} className="flex items-start gap-4">
                       <span
+                        aria-hidden="true"
                         className="material-symbols-outlined mt-1"
                         style={{ color: "var(--color-muted)" }}
                       >
@@ -289,7 +291,7 @@ export default function PrivacyPolicyPage() {
                 style={{ color: "var(--color-ink)" }}
               >
                 <span className="underline underline-offset-4">Contact Us</span>
-                <span className="material-symbols-outlined">arrow_forward</span>
+                <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
               </Link>
             </div>
           </div>
