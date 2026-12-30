@@ -27,6 +27,8 @@ export default function BlogPageClient() {
   const [pagination, setPagination] = useState({ page: 1, total: 0, totalPages: 1 });
   const [status, setStatus] = useState<Status>("loading");
   const [attempt, setAttempt] = useState(0);
+  // True from a failed request until the next request succeeds; keeps "Try again" mounted (and focused) while it retries.
+  const [failed, setFailed] = useState(false);
   const requestSequence = useRef(0);
 
   useEffect(() => {
@@ -85,10 +87,12 @@ export default function BlogPageClient() {
         setPagination({ page: result.page, total: result.total, totalPages: result.totalPages });
         if (categoryOptions.length > 0) setCategories(categoryOptions);
         setStatus("ready");
+        setFailed(false);
       })
       .catch(() => {
         if (controller.signal.aborted || sequence !== requestSequence.current) return;
         setStatus("error");
+        setFailed(true);
       });
 
     return () => controller.abort();
@@ -107,19 +111,38 @@ export default function BlogPageClient() {
     setPage(Math.min(Math.max(nextPage, 1), pagination.totalPages));
   }
 
+  // The list stays hidden while "Try again" is on the page, so the focused button is never visually hidden.
+  const showList = !failed && posts.length > 0;
+  const message =
+    status === "loading"
+      ? "Loading articles…"
+      : status === "error"
+        ? "Unable to load articles. Check your connection and reload the page."
+        : posts.length > 0
+          ? `${pagination.total} ${pagination.total === 1 ? "article" : "articles"}`
+          : querySearch || activeCategory !== "All"
+            ? "No articles match. Clear the search box or select All."
+            : "No articles yet.";
+
   return (
     <div>
       <BlogHero title="Insights, Strategies & Growth Systems" description="Learn AI automation, lead generation, GTM strategy, and revenue optimization." value={search} onChange={setSearch} />
       <section className="pb-6"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><CategoryFilter categories={categories.map((category) => category.name as Category)} active={activeCategory} onSelect={selectCategory} counts={counts} /></div></section>
-      {status === "loading" && posts.length === 0 && <section className="py-24"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><p style={{ color: "var(--color-muted)" }}>Loading articles…</p></div></section>}
-      {status === "error" && <section className="py-24"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><p style={{ color: "var(--color-muted)" }}>Unable to load articles. Check your connection and reload the page.</p><button type="button" className="btn-secondary mt-4" onClick={() => setAttempt((n) => n + 1)}>Try again</button></div></section>}
-      {status === "ready" && posts.length === 0 && <section className="py-24"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><p style={{ color: "var(--color-muted)" }}>{querySearch || activeCategory !== "All" ? "No articles match. Clear the search box or select All." : "No articles yet."}</p></div></section>}
-      {status !== "error" && posts.length > 0 && <div aria-busy={status === "loading"}>
+      <section className={showList ? "sr-only" : "py-24"}>
+        <div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]">
+          <p role="status" style={{ color: "var(--color-muted)" }}>{message}</p>
+          {failed && (
+            // "loading" is set here as well as in the effect: the effect's update lands a task later, and a second click in that gap would start a second request.
+            <button type="button" aria-disabled={status === "loading"} className="btn-secondary mt-4 aria-disabled:opacity-40" onClick={() => { if (status === "loading") return; setStatus("loading"); setAttempt((n) => n + 1); }}>Try again</button>
+          )}
+        </div>
+      </section>
+      {showList && <div aria-busy={status === "loading"}>
         <section className="py-12"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]"><FeaturedBlog post={featured} /></div></section>
         <section className="pb-24"><div className="max-w-[1200px] mx-auto px-[var(--pad,24px)]">
           {filtered.length > 0 && <h2 className="text-2xl font-bold tracking-tight mb-8" style={{ fontFamily: "var(--font-display)" }}>Latest articles</h2>}
           {filtered.length > 0 && <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{filtered.map((post) => <BlogCard key={post.slug} post={post} />)}</div>}
-          {pagination.totalPages > 1 && <div className="mt-10 flex items-center justify-center gap-4 text-sm"><button type="button" onClick={() => goToPage(page - 1)} disabled={page <= 1} className="btn-secondary disabled:opacity-40">Previous</button><span className="tabular-nums" style={{ color: "var(--color-muted)" }}>Page {page} of {pagination.totalPages}</span><button type="button" onClick={() => goToPage(page + 1)} disabled={page >= pagination.totalPages} className="btn-secondary disabled:opacity-40">Next</button></div>}
+          {pagination.totalPages > 1 && <div className="mt-10 flex items-center justify-center gap-4 text-sm"><button type="button" onClick={() => goToPage(page - 1)} aria-disabled={page <= 1} className="btn-secondary aria-disabled:opacity-40">Previous</button><span className="tabular-nums" style={{ color: "var(--color-muted)" }}>Page {page} of {pagination.totalPages}</span><button type="button" onClick={() => goToPage(page + 1)} aria-disabled={page >= pagination.totalPages} className="btn-secondary aria-disabled:opacity-40">Next</button></div>}
         </div></section>
       </div>}
     </div>
