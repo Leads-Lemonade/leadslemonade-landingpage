@@ -17,6 +17,7 @@ export default function CategoryFilter({ categories, active, onSelect, counts }:
         return (
           <button
             key={item}
+            aria-pressed={isActive}
             onClick={() => onSelect(item)}
             aria-pressed={isActive}
             className="shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors"
