@@ -73,6 +73,11 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+/* Keep a focused control below the fixed nav bar: its lower edge (72px) plus 16px. */
+:focus-visible {
+  scroll-margin-top: 88px;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
