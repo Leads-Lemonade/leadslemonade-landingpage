@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { track } from "@vercel/analytics";
 
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
+
 export default function MaintenancePage() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -13,7 +15,7 @@ export default function MaintenancePage() {
 
   async function handleSubscribe(e: React.FormEvent) {
     e.preventDefault();
-    if (!email) return;
+    if (!email || isSubmitting) return;
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
@@ -83,7 +85,7 @@ export default function MaintenancePage() {
           {submitted ? (
             <div role="status" className="rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] p-6 [box-shadow:var(--shadow-lift)]">
               <span aria-hidden="true" className="material-symbols-outlined mb-2 text-[var(--color-ok-fg)]">check_circle</span>
-              <h2 className="text-xl">You&apos;re on the list</h2>
+              <h2 ref={focusOnMount} tabIndex={-1} className="text-xl">You&apos;re on the list</h2>
               <p className="mt-1 break-words text-[15px] text-[var(--color-ink-2)]">We&apos;ll email {email} when LeadsLemonade opens.</p>
             </div>
           ) : (
@@ -99,7 +101,7 @@ export default function MaintenancePage() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="h-10 min-w-0 sm:flex-1 rounded-[var(--radius-input)] border border-[var(--color-muted)] bg-[var(--color-card)] px-3 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)]"
               />
-              <button type="submit" disabled={isSubmitting} className="btn-primary whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="submit" aria-disabled={isSubmitting} className="btn-primary whitespace-nowrap aria-disabled:cursor-not-allowed aria-disabled:opacity-70">
                 {isSubmitting ? "Sending…" : "Join the waitlist"}
               </button>
             </form>
