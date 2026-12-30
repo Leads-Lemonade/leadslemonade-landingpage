@@ -70,7 +70,7 @@ export default function FeaturedBlog({ post }: FeaturedBlogProps) {
           style={{ color: "var(--color-ink)" }}
         >
           <span className="underline">Read article</span>
-          <span className="material-symbols-outlined text-lg!">arrow_forward</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-lg!">arrow_forward</span>
         </Link>
       </div>
     </article>
