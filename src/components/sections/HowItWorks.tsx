@@ -165,7 +165,6 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
       mm.add(pinQuery, () => {
         const q = gsap.utils.selector(section);
         const visuals = q(".hiw-visual");
-        const bodies = q(".hiw-body");
         const titles = q(".hiw-title");
         const nodes = q(".hiw-node");
         const railFill = q(".hiw-rail-fill")[0];
@@ -175,8 +174,6 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
         const lemon = "var(--color-accent)";
 
         gsap.set(visuals.slice(1), { autoAlpha: 0, y: 14 });
-        gsap.set(bodies, { clipPath: "inset(0 0 100% 0)", opacity: 0 });
-        gsap.set(bodies[0], { clipPath: "inset(0 0 0% 0)", opacity: 1 });
         gsap.set(titles, { color: muted });
         gsap.set(titles[0], { color: ink });
         gsap.set(nodes, { backgroundColor: rule, borderColor: rule });
@@ -204,11 +201,9 @@ export default function HowItWorks({ index, title, steps, demo, stage }: Props) 
           tl.addLabel(s.label, i);
           if (i === 0) return;
           tl.to(visuals[i - 1], { autoAlpha: 0, y: -14, duration: 0.15 }, i - 0.1)
-            .to(bodies[i - 1], { clipPath: "inset(0 0 100% 0)", opacity: 0, duration: 0.15 }, i - 0.1)
             .to(titles[i - 1], { color: muted, duration: 0.15 }, i - 0.1)
             .to(nodes[i - 1], { backgroundColor: ink, borderColor: ink, duration: 0.15 }, i - 0.1)
             .to(visuals[i], { autoAlpha: 1, y: 0, duration: 0.15 }, i + 0.02)
-            .to(bodies[i], { clipPath: "inset(0 0 0% 0)", opacity: 1, duration: 0.15 }, i + 0.02)
             .to(titles[i], { color: ink, duration: 0.15 }, i + 0.02)
             .to(nodes[i], { backgroundColor: lemon, borderColor: ink, duration: 0.15 }, i + 0.02);
         });
