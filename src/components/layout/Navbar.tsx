@@ -70,7 +70,19 @@ export default function Navbar() {
   );
 
   return (
-    <header ref={ref} className="group fixed inset-x-0 top-0 z-50 pointer-events-none px-[var(--pad,24px)] pt-4">
+    <header
+      ref={ref}
+      className="group fixed inset-x-0 top-0 z-50 pointer-events-none px-[var(--pad,24px)] pt-4"
+      // ponytail: both handlers only hear events from inside the header, so Escape with focus in the page, or a click on empty space, leaves the menu open. Listen on document if those must close it too.
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !open) return;
+        setOpen(false);
+        e.currentTarget.querySelector("button")?.focus();
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
       <div className="pointer-events-auto mx-auto flex h-14 max-w-[1200px] items-center gap-3 md:gap-6 rounded-[var(--radius-card)] border border-transparent bg-transparent px-3 py-2 transition-[background-color,border-color,box-shadow] duration-500 group-[.is-compact]:border-[var(--color-rule)] group-[.is-compact]:bg-[color-mix(in_srgb,var(--color-paper)_88%,transparent)] group-[.is-compact]:[backdrop-filter:blur(14px)] group-[.is-compact]:[box-shadow:var(--shadow-lift)]">
         <Link href="/" className="flex shrink-0 items-center">
           <Image src="/logo-ink-64.png" alt="LeadsLemonade" width={32} height={32} className="md:hidden" />
@@ -85,7 +97,7 @@ export default function Navbar() {
         </Link>
 
         <nav aria-label="Main" className="relative ml-auto hidden md:block">
-          <span className="nv-ind absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--color-accent)] opacity-0" aria-hidden="true" />
+          <span className="nv-ind absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--color-accent-deep)] opacity-0" aria-hidden="true" />
           <ul className="nv-list m-0 flex list-none gap-1 p-0">
             {navItems.map((it) => (
               <li key={it.id}>
@@ -130,7 +142,11 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="pointer-events-auto mx-auto mt-2 max-w-[1200px] rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] p-4 [box-shadow:var(--shadow-pop)] md:hidden">
+        <nav
+          aria-label="Main"
+          data-lenis-prevent
+          className="pointer-events-auto mx-auto mt-2 max-h-[calc(100dvh-96px)] max-w-[1200px] overflow-y-auto rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-card)] p-4 [box-shadow:var(--shadow-pop)] md:hidden"
+        >
           <ul className="m-0 list-none p-0">
             {navItems.map((it) => (
               <li key={it.id} className="border-b border-dotted border-[var(--color-rule)] last:border-b-0">
@@ -140,7 +156,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
       )}
     </header>
   );
