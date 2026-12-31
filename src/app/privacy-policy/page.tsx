@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-32 pb-24 px-[var(--pad,24px)] max-w-[1200px] mx-auto">
+      <main id="main" className="pt-32 pb-24 px-[var(--pad,24px)] max-w-[1200px] mx-auto">
         {/* Hero */}
         <div className="mb-20 text-center md:text-left">
           <div

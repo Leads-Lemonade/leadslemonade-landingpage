@@ -22,7 +22,7 @@ export default function HomePage() {
     <>
       <Smooth />
       <Navbar />
-      <main>
+      <main id="main">
         <Hero {...landing.hero} />
         <HowItWorks {...landing.how} demo={landing.hero.demo} />
         <Why {...landing.why} />

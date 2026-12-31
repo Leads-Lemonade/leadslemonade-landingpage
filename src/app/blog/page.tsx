@@ -47,9 +47,11 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogStructuredData) }}
       />
       <Navbar />
-      <Suspense fallback={null}>
-        <BlogPageClient />
-      </Suspense>
+      <main id="main">
+        <Suspense fallback={null}>
+          <BlogPageClient />
+        </Suspense>
+      </main>
       <Footer />
     </>
   );

@@ -70,6 +70,8 @@ export default function Navbar() {
   );
 
   return (
+    <>
+    <a href="#main" className="btn-primary fixed left-4 top-4 z-[60] not-focus:sr-only">Skip to content</a>
     <header
       ref={ref}
       className="group fixed inset-x-0 top-0 z-50 pointer-events-none px-[var(--pad,24px)] pt-4"
@@ -159,5 +161,6 @@ export default function Navbar() {
         </nav>
       )}
     </header>
+    </>
   );
 }
