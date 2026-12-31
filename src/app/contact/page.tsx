@@ -53,7 +53,7 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="relative min-h-screen pt-32 pb-24 overflow-hidden">
+      <main id="main" className="relative min-h-screen pt-32 pb-24 overflow-hidden">
         {/* Ambient glow */}
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] rounded-full pointer-events-none -z-10"

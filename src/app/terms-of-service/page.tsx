@@ -14,7 +14,7 @@ export default function TermsOfServicePage() {
   return (
     <>
       <Navbar />
-      <main className="pt-32 pb-24 px-[var(--pad,24px)]">
+      <main id="main" className="pt-32 pb-24 px-[var(--pad,24px)]">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="mb-16">
